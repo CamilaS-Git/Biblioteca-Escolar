@@ -1,20 +1,25 @@
-import controller.EmprestimoController;
-import model.*;
-import service.*;
-import view.LoginView;
+package bibliotecaLeMais;
+
+import bibliotecaLeMais.controller.EmprestimoController;
+import bibliotecaLeMais.enums.Perfil;
+import bibliotecaLeMais.model.Exemplar;
+import bibliotecaLeMais.model.Livro;
+import bibliotecaLeMais.model.Usuario;
+import bibliotecaLeMais.service.AuthService;
+import bibliotecaLeMais.service.EmprestimoService;
+import bibliotecaLeMais.util.DataInitializer;
+import bibliotecaLeMais.view.LoginView;
+
 
 public class Main {
     public static void main(String[] args) {
         AuthService authService = new AuthService();
         EmprestimoService emprestimoService = new EmprestimoService();
-        EmprestimoController emprestimoController = new EmprestimoController(emprestimoService, authService);
+        EmprestimoController emprestimoController =
+                new EmprestimoController(emprestimoService, authService);
 
-        authService.cadastrarUsuario(new Usuario(1, "Maria", "2024001", "1234", Perfil.ALUNO));
-        authService.cadastrarUsuario(new Usuario(2, "Ana", "BIB001", "admin", Perfil.BIBLIOTECARIO));
+        DataInitializer.carregar(authService, emprestimoService);
 
-        Livro livro = new Livro(1, "Dom Casmurro", "Machado de Assis");
-        emprestimoService.cadastrarExemplar(new Exemplar(1, "LIV-001", livro));
-
-        new LoginView(authService, emprestimoController).exibir();
+        new LoginView(authService, emprestimoController).exibirLogin();
     }
 }
