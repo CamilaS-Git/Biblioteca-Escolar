@@ -7,25 +7,23 @@ import bibliotecaLeMais.model.Livro;
 import bibliotecaLeMais.model.Usuario;
 import bibliotecaLeMais.service.AuthService;
 import bibliotecaLeMais.service.EmprestimoService;
+import bibliotecaLeMais.service.LivroService;
 
-    public class DataInitializer {
+public class DataInitializer {
 
-        public static void carregar(AuthService authService, EmprestimoService emprestimoService) {
+    public static void carregar(AuthService authService, EmprestimoService emprestimoService,
+                                LivroService livroService) {
 
-            // Usuários
-            authService.cadastrarUsuario(new Usuario(1, "Maria", "maria@aluno.com", "1234", Perfil.ALUNO));
-            authService.cadastrarUsuario(new Usuario(2, "João", "joao@aluno.com", "1234", Perfil.ALUNO));
-            authService.cadastrarUsuario(new Usuario(3, "Eryka", "eryka@gmail.com", "admin", Perfil.BIBLIOTECARIO));
+        authService.cadastrarUsuario(new Usuario(1, "Maria", "maria@escola.com", "1234", Perfil.ALUNO));
+        authService.cadastrarUsuario(new Usuario(2, "João", "joao@escola.com", "1234", Perfil.ALUNO));
+        authService.cadastrarUsuario(new Usuario(3, "Ana", "ana@escola.com", "admin", Perfil.BIBLIOTECARIO));
 
-            // Livros
-            Livro domCasmurro = new Livro(1, "Dom Casmurro", "Machado de Assis");
-            Livro capitaes = new Livro(2, "Capitães da Areia", "Jorge Amado");
-            Livro vidasSecas = new Livro(3, "Vidas Secas", "Graciliano Ramos");
+        Livro domCasmurro = livroService.cadastrar("Dom Casmurro", "Machado de Assis");
+        Livro capitaes = livroService.cadastrar("Capitães da Areia", "Jorge Amado");
+        Livro vidasSecas = livroService.cadastrar("Vidas Secas", "Graciliano Ramos");
 
-            // Exemplares (um livro pode ter mais de um)
-            emprestimoService.cadastrarExemplar(new Exemplar(1, "LIV-001", domCasmurro));
-            emprestimoService.cadastrarExemplar(new Exemplar(2, "LIV-002", domCasmurro));
-            emprestimoService.cadastrarExemplar(new Exemplar(3, "LIV-003", capitaes));
-            emprestimoService.cadastrarExemplar(new Exemplar(4, "LIV-004", vidasSecas));
-        }
+        emprestimoService.criarExemplares(domCasmurro, 2);
+        emprestimoService.criarExemplares(capitaes, 1);
+        emprestimoService.criarExemplares(vidasSecas, 1);
     }
+}

@@ -1,8 +1,10 @@
 package bibliotecaLeMais;
 
 import bibliotecaLeMais.controller.EmprestimoController;
+import bibliotecaLeMais.controller.LivroController;
 import bibliotecaLeMais.service.AuthService;
 import bibliotecaLeMais.service.EmprestimoService;
+import bibliotecaLeMais.service.LivroService;
 import bibliotecaLeMais.util.DataInitializer;
 import bibliotecaLeMais.view.LoginView;
 
@@ -11,11 +13,13 @@ public class Program {
     public static void main(String[] args) {
         AuthService authService = new AuthService();
         EmprestimoService emprestimoService = new EmprestimoService();
-        EmprestimoController emprestimoController =
-                new EmprestimoController(emprestimoService, authService);
+        LivroService livroService = new LivroService();
 
-        DataInitializer.carregar(authService, emprestimoService);
+        EmprestimoController emprestimoController = new EmprestimoController(emprestimoService, authService);
+        LivroController livroController = new LivroController(livroService, emprestimoService);
 
-        new LoginView(authService, emprestimoController).exibirLogin();
+        DataInitializer.carregar(authService, emprestimoService, livroService);
+
+        new LoginView(authService, emprestimoController, livroController).exibirLogin();
     }
 }
