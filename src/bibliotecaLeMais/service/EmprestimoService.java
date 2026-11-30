@@ -66,4 +66,21 @@ public class EmprestimoService {
         }
         throw new RuntimeException("Não há empréstimo aberto para este exemplar.");
     }
+
+    public void criarExemplares(Livro livro, int quantidade) {
+        for (int i = 0; i < quantidade; i++) {
+            int id = exemplares.size() + 1;
+            cadastrarExemplar(new Exemplar(id, "LIV-" + String.format("%03d", id), livro));
+        }
+    }
+
+    public int contarDisponiveis(int livroId) {
+        int total = 0;
+        for (Exemplar ex : exemplares.values()) {
+            if (ex.getLivro().getId() == livroId && ex.getStatus() == StatusExemplar.DISPONIVEL) {
+                total++;
+            }
+        }
+        return total;
+    }
 }
