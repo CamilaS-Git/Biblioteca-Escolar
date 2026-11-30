@@ -1,6 +1,6 @@
-package model;
+package bibliotecaLeMais.model;
 
-import model.enums.Perfil;
+import bibliotecaLeMais.enums.Perfil;
 
 public class Usuario {
     private int id;

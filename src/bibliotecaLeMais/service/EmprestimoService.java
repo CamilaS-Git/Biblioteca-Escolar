@@ -1,8 +1,7 @@
-package service;
+package bibliotecaLeMais.service;
 
-import model.*;
-import model.enums.Perfil;
-import model.enums.StatusExemplar;
+import bibliotecaLeMais.model.*;
+import bibliotecaLeMais.enums.StatusExemplar;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
@@ -10,7 +9,7 @@ import java.util.*;
 
 public class EmprestimoService {
     private static final int PRAZO_DIAS = 7;
-    private static final double MULTA_POR_DIA_ATRASO = 2.0;
+    private static final double MULTA_POR_DIA = 2.0;
 
     private Map<Integer, Exemplar> exemplares = new HashMap<>();
     private List<Emprestimo> emprestimos = new ArrayList<>();
@@ -19,17 +18,14 @@ public class EmprestimoService {
         exemplares.put(exemplar.getId(), exemplar);
     }
 
-    public Emprestimo emprestarExemplar(int exemplarId, Usuario aluno, Usuario bibliotecario) {
-        if (bibliotecario.getPerfil() != Perfil.BIBLIOTECARIO) {
-            throw new RuntimeException("Apenas o bibliotecário pode registrar empréstimos.");
-        }
+    public Emprestimo emprestar(int exemplarId, Usuario aluno) {
         Exemplar exemplar = exemplares.get(exemplarId);
 
         if (exemplar == null) {
             throw new RuntimeException("Exemplar não encontrado.");
         }
         if (exemplar.getStatus() != StatusExemplar.DISPONIVEL) {
-            throw new RuntimeException("Exemplar indisponível para empréstimo.");
+            throw new RuntimeException("Exemplar indisponível.");
         }
 
         exemplar.setStatus(StatusExemplar.EMPRESTADO);
@@ -38,13 +34,13 @@ public class EmprestimoService {
         return emprestimo;
     }
 
-    public Emprestimo devolverExemplar(int IdExemplar) {
-        Emprestimo emprestimo = buscarEmprestimoAberto(IdExemplar);
+    public Emprestimo devolver(int exemplarId) {
+        Emprestimo emprestimo = buscarEmprestimoAberto(exemplarId);
         LocalDate hoje = LocalDate.now();
 
         long diasAtraso = ChronoUnit.DAYS.between(emprestimo.getDataLimiteDevolver(), hoje);
         if (diasAtraso > 0) {
-            emprestimo.setMulta(diasAtraso * MULTA_POR_DIA_ATRASO);
+            emprestimo.setMulta(diasAtraso * MULTA_POR_DIA);
         }
 
         emprestimo.setDataDevolucao(hoje);
@@ -52,9 +48,19 @@ public class EmprestimoService {
         return emprestimo;
     }
 
-    private Emprestimo buscarEmprestimoAberto(int IdExemplar) {
+    public List<Emprestimo> listarAtrasos() {
+        List<Emprestimo> atrasados = new ArrayList<>();
         for (Emprestimo e : emprestimos) {
-            if (e.getExemplar().getId() == IdExemplar && e.getDataDevolucao() == null) {
+            if (e.getDataDevolucao() == null && e.getDataLimiteDevolver().isBefore(LocalDate.now())) {
+                atrasados.add(e);
+            }
+        }
+        return atrasados;
+    }
+
+    private Emprestimo buscarEmprestimoAberto(int exemplarId) {
+        for (Emprestimo e : emprestimos) {
+            if (e.getExemplar().getId() == exemplarId && e.getDataDevolucao() == null) {
                 return e;
             }
         }

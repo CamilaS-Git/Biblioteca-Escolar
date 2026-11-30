@@ -1,4 +1,4 @@
-package model.enums;
+package bibliotecaLeMais.enums;
 
 public enum StatusExemplar {
     DISPONIVEL,

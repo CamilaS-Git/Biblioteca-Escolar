@@ -1,15 +1,19 @@
-package view;
+package bibliotecaLeMais.view;
 
-import model.enums.*;
-import model.Usuario;
-import service.AuthService;
+import bibliotecaLeMais.controller.EmprestimoController;
+import bibliotecaLeMais.enums.*;
+import bibliotecaLeMais.model.Usuario;
+import bibliotecaLeMais.service.AuthService;
+
 import java.util.Scanner;
 
 public class LoginView {
     private AuthService authService;
+    private EmprestimoController emprestimoController;
 
-    public LoginView(AuthService authService) {
+    public LoginView(AuthService authService, EmprestimoController emprestimoController) {
         this.authService = authService;
+        this.emprestimoController = emprestimoController;
     }
 
     public void exibirLogin() {
@@ -29,6 +33,7 @@ public class LoginView {
             System.out.println("Bem-vindo, " + usuario.getNome() + " (aluno)");
         } else {
             System.out.println("Bem-vindo, " + usuario.getNome() + " (bibliotecário)");
+            new MenuBibliotecario(emprestimoController).exibir();
         }
     }
 }
