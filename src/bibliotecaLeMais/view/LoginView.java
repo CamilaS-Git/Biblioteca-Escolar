@@ -20,12 +20,12 @@ public class LoginView {
         Scanner scanner = new Scanner(System.in);
 
         System.out.println("=== BIBLIOTECA ESCOLAR ===");
-        System.out.print("Matrícula: ");
-        String matricula = scanner.nextLine();
+        System.out.print("E-mail: ");
+        String email = scanner.nextLine();
         System.out.print("Senha: ");
         String senha = scanner.nextLine();
 
-        Usuario usuario = authService.login(matricula, senha);
+        Usuario usuario = authService.login(email, senha);
 
         if (usuario == null) {
             System.out.println("Matrícula ou senha inválida.");

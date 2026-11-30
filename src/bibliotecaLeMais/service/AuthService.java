@@ -11,9 +11,9 @@ public class AuthService {
         usuarios.add(usuario);
     }
 
-    public Usuario login(String matricula, String senha) {
+    public Usuario login(String email, String senha) {
         for (Usuario u : usuarios) {
-            if (u.getMatricula().equals(matricula) && u.getSenha().equals(senha)) {
+            if (u.getEmail().equalsIgnoreCase(email) && u.getSenha().equals(senha)) {
                 return u;
             }
         }

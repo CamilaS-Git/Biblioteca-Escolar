@@ -13,9 +13,9 @@ import bibliotecaLeMais.service.EmprestimoService;
         public static void carregar(AuthService authService, EmprestimoService emprestimoService) {
 
             // Usuários
-            authService.cadastrarUsuario(new Usuario(1, "Maria", "2024001", "1234", Perfil.ALUNO));
-            authService.cadastrarUsuario(new Usuario(2, "João", "2024002", "1234", Perfil.ALUNO));
-            authService.cadastrarUsuario(new Usuario(3, "Eryka", "A001", "admin", Perfil.BIBLIOTECARIO));
+            authService.cadastrarUsuario(new Usuario(1, "Maria", "maria@aluno.com", "1234", Perfil.ALUNO));
+            authService.cadastrarUsuario(new Usuario(2, "João", "joao@aluno.com", "1234", Perfil.ALUNO));
+            authService.cadastrarUsuario(new Usuario(3, "Eryka", "eryka@gmail.com", "admin", Perfil.BIBLIOTECARIO));
 
             // Livros
             Livro domCasmurro = new Livro(1, "Dom Casmurro", "Machado de Assis");
