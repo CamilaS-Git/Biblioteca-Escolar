@@ -1,8 +1,8 @@
-package model.controller;
+package bibliotecaLeMais.controller;
 
-import model.*;
-import service.AuthService;
-import service.EmprestimoService;
+import bibliotecaLeMais.model.*;
+import bibliotecaLeMais.service.AuthService;
+import bibliotecaLeMais.service.EmprestimoService;
 import java.util.List;
 
 public class EmprestimoController {
