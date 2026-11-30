@@ -1,17 +1,15 @@
 package bibliotecaLeMais.util;
 
-
 import bibliotecaLeMais.enums.Perfil;
-import bibliotecaLeMais.model.Exemplar;
 import bibliotecaLeMais.model.Livro;
 import bibliotecaLeMais.model.Usuario;
 import bibliotecaLeMais.service.AuthService;
-import bibliotecaLeMais.service.EmprestimoService;
+import bibliotecaLeMais.service.ExemplarService;
 import bibliotecaLeMais.service.LivroService;
 
 public class DataInitializer {
 
-    public static void carregar(AuthService authService, EmprestimoService emprestimoService,
+    public static void carregar(AuthService authService, ExemplarService exemplarService,
                                 LivroService livroService) {
 
         authService.cadastrarUsuario(new Usuario(1, "Maria", "maria@escola.com", "1234", Perfil.ALUNO));
@@ -22,8 +20,8 @@ public class DataInitializer {
         Livro capitaes = livroService.cadastrar("Capitães da Areia", "Jorge Amado");
         Livro vidasSecas = livroService.cadastrar("Vidas Secas", "Graciliano Ramos");
 
-        emprestimoService.criarExemplares(domCasmurro, 2);
-        emprestimoService.criarExemplares(capitaes, 1);
-        emprestimoService.criarExemplares(vidasSecas, 1);
+        exemplarService.criarExemplares(domCasmurro, 2);
+        exemplarService.criarExemplares(capitaes, 1);
+        exemplarService.criarExemplares(vidasSecas, 1);
     }
 }
