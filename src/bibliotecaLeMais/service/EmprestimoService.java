@@ -1,26 +1,31 @@
 package bibliotecaLeMais.service;
 
-import bibliotecaLeMais.model.*;
 import bibliotecaLeMais.enums.StatusExemplar;
-
+import bibliotecaLeMais.model.Emprestimo;
+import bibliotecaLeMais.model.Exemplar;
+import bibliotecaLeMais.model.Usuario;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class EmprestimoService {
     private static final int PRAZO_DIAS = 7;
     private static final double MULTA_POR_DIA = 2.0;
 
-    private Map<Integer, Exemplar> exemplares = new HashMap<>();
+    private ExemplarService exemplarService;
     private List<Emprestimo> emprestimos = new ArrayList<>();
 
-    public void cadastrarExemplar(Exemplar exemplar) {
-        exemplares.put(exemplar.getId(), exemplar);
+    public EmprestimoService(ExemplarService exemplarService) {
+        this.exemplarService = exemplarService;
     }
 
     public Emprestimo emprestar(int exemplarId, Usuario aluno) {
-        Exemplar exemplar = exemplares.get(exemplarId);
+        if (aluno == null) {
+            throw new RuntimeException("Aluno não encontrado.");
+        }
 
+        Exemplar exemplar = exemplarService.buscarPorId(exemplarId);
         if (exemplar == null) {
             throw new RuntimeException("Exemplar não encontrado.");
         }
@@ -65,22 +70,5 @@ public class EmprestimoService {
             }
         }
         throw new RuntimeException("Não há empréstimo aberto para este exemplar.");
-    }
-
-    public void criarExemplares(Livro livro, int quantidade) {
-        for (int i = 0; i < quantidade; i++) {
-            int id = exemplares.size() + 1;
-            cadastrarExemplar(new Exemplar(id, "LIV-" + String.format("%03d", id), livro));
-        }
-    }
-
-    public int contarDisponiveis(int livroId) {
-        int total = 0;
-        for (Exemplar ex : exemplares.values()) {
-            if (ex.getLivro().getId() == livroId && ex.getStatus() == StatusExemplar.DISPONIVEL) {
-                total++;
-            }
-        }
-        return total;
     }
 }
