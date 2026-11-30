@@ -1,7 +1,7 @@
-package view;
+package bibliotecaLeMais.view;
 
-import model.controller.EmprestimoController;
-import model.Emprestimo;
+import bibliotecaLeMais.controller.EmprestimoController;
+import bibliotecaLeMais.model.Emprestimo;
 import java.util.Scanner;
 
 public class MenuBibliotecario {
