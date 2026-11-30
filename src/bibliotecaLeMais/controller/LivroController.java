@@ -1,23 +1,24 @@
 package bibliotecaLeMais.controller;
 
+import bibliotecaLeMais.model.Exemplar;
 import bibliotecaLeMais.model.Livro;
-import bibliotecaLeMais.service.EmprestimoService;
+import bibliotecaLeMais.service.ExemplarService;
 import bibliotecaLeMais.service.LivroService;
 import java.util.List;
 
 public class LivroController {
     private LivroService livroService;
-    private EmprestimoService emprestimoService;
+    private ExemplarService exemplarService;
 
-    public LivroController(LivroService livroService, EmprestimoService emprestimoService) {
+    public LivroController(LivroService livroService, ExemplarService exemplarService) {
         this.livroService = livroService;
-        this.emprestimoService = emprestimoService;
+        this.exemplarService = exemplarService;
     }
 
     public String cadastrar(String titulo, String autor, int quantidade) {
         try {
             Livro livro = livroService.cadastrar(titulo, autor);
-            emprestimoService.criarExemplares(livro, quantidade);
+            exemplarService.criarExemplares(livro, quantidade);
             return "Livro cadastrado com " + quantidade + " exemplar(es).";
         } catch (RuntimeException ex) {
             return "Erro: " + ex.getMessage();
@@ -36,7 +37,21 @@ public class LivroController {
         String texto = "";
         for (Livro l : livros) {
             texto += l.getId() + " | " + l.getTitulo() + " | " + l.getAutor()
-                    + " | disponíveis: " + emprestimoService.contarDisponiveis(l.getId()) + "\n";
+                    + " | disponíveis: " + exemplarService.contarDisponiveis(l.getId()) + "\n";
+        }
+        return texto;
+    }
+
+    public String listarExemplares(int livroId) {
+        List<Exemplar> lista = exemplarService.listarDoLivro(livroId);
+        if (lista.isEmpty()) {
+            return "Livro não encontrado ou sem exemplares.";
+        }
+
+        String texto = "Exemplares:\n";
+        for (Exemplar ex : lista) {
+            texto += "  Exemplar " + ex.getId() + " | " + ex.getCodigo()
+                    + " | " + ex.getStatus() + "\n";
         }
         return texto;
     }

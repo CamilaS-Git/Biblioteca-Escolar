@@ -1,6 +1,7 @@
 package bibliotecaLeMais.controller;
 
-import bibliotecaLeMais.model.*;
+import bibliotecaLeMais.model.Emprestimo;
+import bibliotecaLeMais.model.Usuario;
 import bibliotecaLeMais.service.AuthService;
 import bibliotecaLeMais.service.EmprestimoService;
 import java.util.List;
