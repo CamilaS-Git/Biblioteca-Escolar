@@ -1,7 +1,7 @@
-package service;
+package bibliotecaLeMais.service;
 
-import model.*;
-import model.enums.StatusExemplar;
+import bibliotecaLeMais.model.*;
+import bibliotecaLeMais.enums.StatusExemplar;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;

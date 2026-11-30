@@ -1,6 +1,6 @@
-package model;
+package bibliotecaLeMais.model;
 
-import model.enums.StatusExemplar;
+import bibliotecaLeMais.enums.StatusExemplar;
 
 public class Exemplar {
     private int id;

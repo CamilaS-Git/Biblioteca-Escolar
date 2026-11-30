@@ -1,4 +1,4 @@
-package model;
+package bibliotecaLeMais.model;
 
 public class Livro {
     private int id;

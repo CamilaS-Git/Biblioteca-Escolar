@@ -1,9 +1,10 @@
-package view;
+package bibliotecaLeMais.view;
 
-import model.controller.EmprestimoController;
-import model.enums.*;
-import model.Usuario;
-import service.AuthService;
+import bibliotecaLeMais.controller.EmprestimoController;
+import bibliotecaLeMais.enums.*;
+import bibliotecaLeMais.model.Usuario;
+import bibliotecaLeMais.service.AuthService;
+
 import java.util.Scanner;
 
 public class LoginView {
