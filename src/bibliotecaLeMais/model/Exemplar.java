@@ -21,6 +21,10 @@ public class Exemplar {
         return id;
     }
 
+    public void setId(int id) {
+        this.id = id;
+    }
+
     public String getCodigo() {return codigo;}
 
     public Livro getLivro() {
