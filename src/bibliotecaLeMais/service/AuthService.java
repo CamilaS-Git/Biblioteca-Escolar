@@ -1,31 +1,36 @@
 package bibliotecaLeMais.service;
 
+import bibliotecaLeMais.dao.UsuarioDAO;
 import bibliotecaLeMais.model.Usuario;
-import java.util.ArrayList;
-import java.util.List;
 
 public class AuthService {
-    private List<Usuario> usuarios = new ArrayList<>();
+    private final UsuarioDAO usuarioDAO;
 
-    public void cadastrarUsuario(Usuario usuario) {
-        usuarios.add(usuario);
+    public AuthService() {
+        this(new UsuarioDAO());
+    }
+
+    public AuthService(UsuarioDAO usuarioDAO) {
+        this.usuarioDAO = usuarioDAO;
+    }
+
+    public Usuario cadastrarUsuario(Usuario usuario) {
+        if (usuario == null || usuario.getNome() == null || usuario.getNome().trim().isEmpty()
+                || usuario.getEmail() == null || usuario.getEmail().trim().isEmpty()
+                || usuario.getSenha() == null || usuario.getSenha().isEmpty() || usuario.getPerfil() == null) {
+            throw new IllegalArgumentException("Nome, e-mail, senha e perfil são obrigatórios.");
+        }
+        return usuarioDAO.salvar(usuario);
     }
 
     public Usuario login(String email, String senha) {
-        for (Usuario u : usuarios) {
-            if (u.getEmail().equalsIgnoreCase(email) && u.getSenha().equals(senha)) {
-                return u;
-            }
+        if (email == null || senha == null) {
+            return null;
         }
-        return null;
+        return usuarioDAO.buscarPorEmailESenha(email, senha);
     }
 
     public Usuario buscarPorId(int id) {
-        for (Usuario u : usuarios) {
-            if (u.getId() == id) {
-                return u;
-            }
-        }
-        return null;
+        return usuarioDAO.buscarPorId(id);
     }
 }

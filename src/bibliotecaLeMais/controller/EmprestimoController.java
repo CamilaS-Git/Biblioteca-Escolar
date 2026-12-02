@@ -33,6 +33,16 @@ public class EmprestimoController {
         }
     }
 
+    public String renovar(int exemplarId, int alunoId) {
+        try {
+            Usuario aluno = authService.buscarPorId(alunoId);
+            Emprestimo emprestimo = emprestimoService.renovar(exemplarId, aluno);
+            return "Empréstimo renovado. Devolver até " + emprestimo.getDataLimiteDevolver();
+        } catch (RuntimeException ex) {
+            return "Erro: " + ex.getMessage();
+        }
+    }
+
     public List<Emprestimo> atrasos() {
         return emprestimoService.listarAtrasos();
     }

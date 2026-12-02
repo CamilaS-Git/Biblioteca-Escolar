@@ -4,6 +4,7 @@ public class Reserva {
     private int idReserva;
     private Usuario usuario;
     private Exemplar exemplar;
+    private boolean ativa = true;
 
     public Reserva(int idReserva, Usuario usuario, Exemplar exemplar) {
         this.idReserva = idReserva;
@@ -33,5 +34,13 @@ public class Reserva {
 
     public void setIdReserva(int idReserva) {
         this.idReserva = idReserva;
+    }
+
+    public boolean isAtiva() {
+        return ativa;
+    }
+
+    public void setAtiva(boolean ativa) {
+        this.ativa = ativa;
     }
 }
