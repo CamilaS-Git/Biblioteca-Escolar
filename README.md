@@ -9,7 +9,7 @@ Ao executar `bibliotecaLeMais.Program`, a API HTTP local fica disponível em `ht
 | `GET` | `/health` | — |
 | `POST` | `/usuarios` | `nome`, `email`, `senha` (cria aluno) |
 | `POST` | `/auth/login` | `email`, `senha` |
-| `GET` | `/livros` | — |
+| `GET` | `/livros?busca={termo}` | Busca parcial por título ou autor; sem `busca`, lista todos |
 | `POST` | `/livros` | `titulo`, `autor` |
 | `GET` | `/exemplares` | — |
 | `POST` | `/livros/{livroId}/exemplares` | `codigo` |

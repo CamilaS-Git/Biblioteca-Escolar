@@ -44,7 +44,8 @@ public final class ApiRouter {
                     : resposta(200, ApiJson.usuario(usuario));
         }
         if (get(metodo, caminho, "/api/livros")) {
-            return resposta(200, ApiJson.lista(livroService.getListaLivros(), ApiJson::livro));
+            return resposta(200, ApiJson.lista(
+                    livroService.buscarLivros(parametros.get("busca")), ApiJson::livro));
         }
         if (post(metodo, caminho, "/api/livros")) {
             Livro livro = livroService.cadastrarLivro(new Livro(0, requerido(parametros, "titulo"),

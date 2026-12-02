@@ -110,9 +110,29 @@ public class ServicePersistenceTest {
                     "A API deve aceitar cadastro JSON e responder sem expor senha.");
 
             Resposta livro = requisitar(base + "/livros", "POST",
-                    "{\"titulo\":\"Livro \\\"JSON\\\"\",\"autor\":\"Autor\\nTeste\"}");
+                    "{\"titulo\":\"Livro \\\"JSON\\\"\",\"autor\":\"Autor HTTP\"}");
             verificar(livro.status == 201 && livro.corpo.contains("Livro \\\"JSON\\\""),
                     "A API deve interpretar e serializar strings JSON escapadas.");
+
+            Resposta porTitulo = requisitar(base + "/livros?busca=JSON", "GET", null);
+            verificar(porTitulo.status == 200 && porTitulo.corpo.contains("Livro \\\"JSON\\\"")
+                            && !porTitulo.corpo.contains("Livro de teste"),
+                    "A busca deve filtrar livros pelo título.");
+
+            Resposta porAutor = requisitar(base + "/livros?busca=autor%20http", "GET", null);
+            verificar(porAutor.status == 200 && porAutor.corpo.contains("Livro \\\"JSON\\\"")
+                            && !porAutor.corpo.contains("Livro de teste"),
+                    "A busca deve filtrar livros pelo autor sem diferenciar maiúsculas.");
+
+            Resposta todos = requisitar(base + "/livros", "GET", null);
+            verificar(todos.status == 200 && todos.corpo.contains("Livro de teste")
+                            && todos.corpo.contains("Livro \\\"JSON\\\""),
+                    "A listagem sem busca deve continuar retornando todos os livros.");
+
+            Resposta buscaVazia = requisitar(base + "/livros?busca=%20%20", "GET", null);
+            verificar(buscaVazia.status == 200 && buscaVazia.corpo.contains("Livro de teste")
+                            && buscaVazia.corpo.contains("Livro \\\"JSON\\\""),
+                    "Uma busca em branco deve listar todos os livros.");
         }
     }
 
