@@ -35,6 +35,7 @@
   <!-- CADASTRO -->
   <section class="page register" id="cadastro" aria-labelledby="register-title">
     <div class="register-main">
+      <button class="page-back" type="button" data-back aria-label="Voltar para a página anterior">← Voltar</button>
       <h1 id="register-title">Crie sua conta</h1>
       <form class="form-card" data-go="catalogo">
         <label>Nome e sobrenome<input name="nome" autocomplete="name" placeholder="Digite seu nome e sobrenome" required></label>
@@ -131,6 +132,7 @@
   <!-- DETALHE DISPONÍVEL -->
   <section class="page" id="detalhe" aria-label="Detalhes do livro Ukraine">
     <header class="header">
+      <button class="page-back" type="button" data-back aria-label="Voltar para a página anterior">← Voltar</button>
       <button class="brand" type="button" data-page="catalogo" aria-label="Página inicial"><img src="assets/logo.png" alt="Lê+"></button>
       <label class="search"><span class="sr-only">Buscar livros</span><input type="search" placeholder="Busque por títulos ou autores"><img src="assets/lupa.png" alt=""></label>
       <button class="profile" type="button" data-page="perfil"><img src="assets/profile.png" alt=""><span>Olá,<br>User!</span></button>
@@ -157,6 +159,7 @@
   <!-- DETALHE INDISPONÍVEL -->
   <section class="page" id="detalhe-indisponivel" aria-label="Detalhes do livro indisponível">
     <header class="header">
+      <button class="page-back" type="button" data-back aria-label="Voltar para a página anterior">← Voltar</button>
       <button class="brand" type="button" data-page="catalogo" aria-label="Página inicial"><img src="assets/logo.png" alt="Lê+"></button>
       <label class="search"><span class="sr-only">Buscar livros</span><input type="search" placeholder="Busque por títulos ou autores"><img src="assets/lupa.png" alt=""></label>
       <button class="profile" type="button" data-page="perfil"><img src="assets/profile.png" alt=""><span>Olá,<br>User!</span></button>
@@ -182,7 +185,7 @@
 
   <!-- PERFIL DO ALUNO -->
   <section class="page" id="perfil" aria-label="Perfil do aluno">
-    <header class="title-header profile-header">PERFIL DO ALUNO<button class="session-logout" type="button" data-logout>Sair</button><button class="menu-icon" type="button" data-modal="history" aria-label="Abrir histórico"><img src="assets/menu.png" alt=""></button></header>
+    <header class="title-header profile-header"><button class="page-back" type="button" data-back aria-label="Voltar para a página anterior">← Voltar</button>PERFIL DO ALUNO<button class="session-logout" type="button" data-logout>Sair</button><button class="menu-icon" type="button" data-modal="history" aria-label="Abrir histórico"><img src="assets/menu.png" alt=""></button></header>
     <div class="profile-content">
       <section class="panel profile-data">
         <h2>Meus dados</h2>
@@ -215,7 +218,7 @@
 
   <!-- PAINEL DO BIBLIOTECÁRIO -->
   <section class="page librarian-page" id="painel" aria-label="Painel do bibliotecário">
-    <header class="title-header"><button class="session-logout" type="button" data-logout>Sair</button>PAINEL BIBLIOTECÁRIO</header>
+    <header class="title-header"><button class="page-back" type="button" data-back aria-label="Voltar para a página anterior">← Voltar</button><button class="session-logout" type="button" data-logout>Sair</button>PAINEL BIBLIOTECÁRIO</header>
     <p class="panel-intro">Gerencie as devoluções e os atrasos dos alunos da biblioteca</p>
     <div class="dashboard">
       <article><small>Empréstimos ativos</small><b>0</b></article>
@@ -244,8 +247,8 @@
         </form>
         <form data-create-exemplar-form>
           <label>Livro<select class="admin-search" name="livroId" data-exemplar-book required><option value="">Selecione um livro</option></select></label>
-          <label>Código do exemplar<input class="admin-search" name="codigo" maxlength="100" required></label>
-          <button class="orange" type="submit">Cadastrar exemplar</button>
+          <label>Quantidade de exemplares<input class="admin-search" name="quantidade" type="number" min="1" max="100" value="1" required></label>
+          <button class="orange" type="submit">Cadastrar exemplares</button>
         </form>
       </section>
     </div>

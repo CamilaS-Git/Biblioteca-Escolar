@@ -2217,6 +2217,23 @@ body.modal-open { overflow: hidden; }
     }
 }
 
+@media (min-width: 761px) and (max-width: 900px) {
+    .header {
+        gap: 10px;
+        padding: 0 12px;
+    }
+
+    .header .page-back {
+        gap: 0;
+        font-size: 0;
+    }
+
+    .header .page-back::before {
+        content: "←";
+        font: 500 18px var(--font-display);
+    }
+}
+
 /* MODAIS: ESCONDIDOS ATÉ RECEBEREM A CLASSE .is-open */
 .modal { display: none; }
 
@@ -2306,5 +2323,67 @@ body.modal-open { overflow: hidden; }
         width: 100% !important;
         min-height: 38px !important;
         font-size: 16px !important;
+    }
+}
+
+.page-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: 500 22px var(--font-display);
+    white-space: nowrap;
+}
+
+.header .page-back {
+    flex: 0 0 auto;
+    padding: 8px 0;
+    color: white;
+}
+
+.title-header .page-back {
+    position: absolute;
+    top: 50%;
+    left: 40px;
+    transform: translateY(-50%);
+    color: white;
+}
+
+.register-main { position: relative; }
+
+.register-main > .page-back {
+    position: absolute;
+    top: 50px;
+    left: 4.8%;
+    color: var(--wine);
+    font-size: 28px;
+}
+
+@media (max-width: 760px) {
+    .header .page-back,
+    .title-header .page-back,
+    .register-main > .page-back {
+        gap: 0;
+        font-size: 0;
+    }
+
+    .page-back::before {
+        content: "←";
+        font: 500 18px var(--font-display);
+    }
+
+    .header .page-back {
+        padding: 4px 0;
+    }
+
+    .title-header .page-back {
+        left: 10px;
+    }
+
+    .register-main > .page-back {
+        top: 14px;
+        left: 5%;
     }
 }

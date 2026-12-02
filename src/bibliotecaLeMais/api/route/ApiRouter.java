@@ -13,6 +13,7 @@ import bibliotecaLeMais.service.EmprestimoService;
 import bibliotecaLeMais.service.LivroService;
 import bibliotecaLeMais.service.ReservaService;
 
+import java.util.List;
 import java.util.Map;
 
 public final class ApiRouter {
@@ -77,13 +78,9 @@ public final class ApiRouter {
         }
         if (postExemplares(metodo, caminho)) {
             String[] partes = caminho.split("/");
-            Livro livro = livroService.buscarLivroPorId(inteiro(partes[3], "livroId"));
-            if (livro == null) {
-                throw new IllegalArgumentException("Livro não encontrado.");
-            }
-            Exemplar exemplar = livroService.cadastrarExemplar(
-                    new Exemplar(0, requerido(parametros, "codigo"), livro));
-            return resposta(201, ApiJson.exemplar(exemplar));
+            List<Exemplar> exemplares = livroService.cadastrarExemplares(inteiro(partes[3], "livroId"),
+                    inteiro(requerido(parametros, "quantidade"), "quantidade"));
+            return resposta(201, ApiJson.lista(exemplares, ApiJson::exemplar));
         }
         if (get(metodo, caminho, "/api/emprestimos/atrasos")) {
             return resposta(200, ApiJson.lista(emprestimoService.listarAtrasos(), ApiJson::emprestimo));

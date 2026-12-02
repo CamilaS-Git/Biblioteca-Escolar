@@ -29,15 +29,15 @@ public class LivroService {
         return livroDAO.salvar(livro);
     }
 
-    public Exemplar cadastrarExemplar(Exemplar exemplar) {
-        if (exemplar == null || vazio(exemplar.getCodigo()) || exemplar.getLivro() == null) {
-            throw new IllegalArgumentException("O código e o livro do exemplar são obrigatórios.");
+    public List<Exemplar> cadastrarExemplares(int livroId, int quantidade) {
+        if (quantidade < 1 || quantidade > 100) {
+            throw new IllegalArgumentException("A quantidade deve estar entre 1 e 100 exemplares.");
         }
-        if (livroDAO.buscarPorId(exemplar.getLivro().getId()) == null) {
+        Livro livro = livroDAO.buscarPorId(livroId);
+        if (livro == null) {
             throw new IllegalArgumentException("O livro informado não está cadastrado.");
         }
-        exemplar.setStatus(StatusExemplar.DISPONIVEL);
-        return exemplarDAO.salvar(exemplar);
+        return exemplarDAO.salvarVarios(livro, quantidade);
     }
 
     public Livro buscarLivroPorId(int id) {

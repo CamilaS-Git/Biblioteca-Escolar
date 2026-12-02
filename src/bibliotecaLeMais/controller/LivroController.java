@@ -17,12 +17,8 @@ public class LivroController {
         return livroService.cadastrarLivro(new Livro(0, titulo, autor));
     }
 
-    public Exemplar cadastrarExemplar(int livroId, String codigo) {
-        Livro livro = livroService.buscarLivroPorId(livroId);
-        if (livro == null) {
-            throw new IllegalArgumentException("Livro não encontrado.");
-        }
-        return livroService.cadastrarExemplar(new Exemplar(0, codigo, livro));
+    public List<Exemplar> cadastrarExemplares(int livroId, int quantidade) {
+        return livroService.cadastrarExemplares(livroId, quantidade);
     }
 
     public List<Livro> listarLivros() {

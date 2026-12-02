@@ -13,22 +13,30 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ExemplarDAO {
-    private static final String CONSULTA_EXEMPLARES = "SELECT e.id AS exemplar_id, e.codigo, e.status, "
+    private static final String CONSULTA_EXEMPLARES = "SELECT e.id AS exemplar_id, e.status, "
             + "l.id AS livro_id, l.titulo, l.autor FROM exemplares e "
             + "JOIN livros l ON l.id = e.livro_id ";
 
-    public Exemplar salvar(Exemplar exemplar) {
-        String sql = "INSERT INTO exemplares (codigo, livro_id, status) VALUES (?, ?, ?)";
-        try (Connection conexao = ConexaoH2.conectar();
-             PreparedStatement statement = conexao.prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS)) {
-            statement.setString(1, exemplar.getCodigo());
-            statement.setInt(2, exemplar.getLivro().getId());
-            statement.setString(3, exemplar.getStatus().name());
-            statement.executeUpdate();
-            exemplar.setId(DaoSupport.idGerado(statement));
-            return exemplar;
+    public List<Exemplar> salvarVarios(Livro livro, int quantidade) {
+        String sql = "INSERT INTO exemplares (livro_id, status) VALUES (?, ?)";
+        List<Exemplar> exemplares = new ArrayList<>();
+        try (Connection conexao = ConexaoH2.conectar()) {
+            conexao.setAutoCommit(false);
+            try (PreparedStatement statement = conexao.prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS)) {
+                for (int i = 0; i < quantidade; i++) {
+                    statement.setInt(1, livro.getId());
+                    statement.setString(2, StatusExemplar.DISPONIVEL.name());
+                    statement.executeUpdate();
+                    exemplares.add(new Exemplar(DaoSupport.idGerado(statement), livro));
+                }
+                conexao.commit();
+                return exemplares;
+            } catch (SQLException | RuntimeException e) {
+                conexao.rollback();
+                throw e;
+            }
         } catch (SQLException e) {
-            throw DaoSupport.erro("cadastrar o exemplar", e);
+            throw DaoSupport.erro("cadastrar os exemplares", e);
         }
     }
 
@@ -76,7 +84,7 @@ public class ExemplarDAO {
     private Exemplar mapear(ResultSet resultado) throws SQLException {
         Livro livro = new Livro(resultado.getInt("livro_id"), resultado.getString("titulo"),
                 resultado.getString("autor"));
-        Exemplar exemplar = new Exemplar(resultado.getInt("exemplar_id"), resultado.getString("codigo"), livro);
+        Exemplar exemplar = new Exemplar(resultado.getInt("exemplar_id"), livro);
         exemplar.setStatus(StatusExemplar.valueOf(resultado.getString("status")));
         return exemplar;
     }

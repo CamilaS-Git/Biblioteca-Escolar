@@ -17,7 +17,7 @@ import java.util.List;
 
 public class ReservaDAO {
     private static final String CONSULTA_RESERVAS = "SELECT r.id AS reserva_id, r.ativa, "
-            + "x.id AS exemplar_id, x.codigo AS exemplar_codigo, x.status AS exemplar_status, "
+            + "x.id AS exemplar_id, x.status AS exemplar_status, "
             + "l.id AS livro_id, l.titulo AS livro_titulo, l.autor AS livro_autor, "
             + "u.id AS usuario_id, u.nome AS usuario_nome, u.email AS usuario_email, "
             + "u.senha AS usuario_senha, u.perfil AS usuario_perfil, u.telefone AS usuario_telefone "
@@ -145,8 +145,7 @@ public class ReservaDAO {
     private Reserva mapear(ResultSet resultado) throws SQLException {
         Livro livro = new Livro(resultado.getInt("livro_id"), resultado.getString("livro_titulo"),
                 resultado.getString("livro_autor"));
-        Exemplar exemplar = new Exemplar(resultado.getInt("exemplar_id"),
-                resultado.getString("exemplar_codigo"), livro);
+        Exemplar exemplar = new Exemplar(resultado.getInt("exemplar_id"), livro);
         exemplar.setStatus(StatusExemplar.valueOf(resultado.getString("exemplar_status")));
         Usuario usuario = new Usuario(resultado.getInt("usuario_id"), resultado.getString("usuario_nome"),
                 resultado.getString("usuario_email"), resultado.getString("usuario_senha"),
