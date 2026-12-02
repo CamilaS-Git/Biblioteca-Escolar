@@ -1,30 +1,269 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b30000">
   <title>Lê+ | Biblioteca Escolar</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 <main class="site">
-  <section class="page login is-active" id="login"><div class="login-title">Acessar ou criar conta</div><form class="login-box" data-go="catalogo"><h1>Acesse sua conta</h1><label>E-mail<input placeholder="Digite seu e-mail" type="email" required></label><label>Senha<span class="password"><input placeholder="Sua senha" type="password" required><b>◉</b></span></label><button class="orange" type="submit">ENTRAR</button><div class="or">OU</div><button class="orange" type="button" data-page="cadastro">Criar minha conta</button></form></section>
+  <!-- LOGIN -->
+  <section class="page login is-active" id="login" aria-labelledby="login-title">
+    <div class="login-title" id="login-title">Acessar ou criar conta</div>
+    <form class="login-box" data-go="catalogo">
+      <h1>Acesse sua conta</h1>
+      <label class="login-field">E-mail
+        <input name="email" type="email" autocomplete="email" placeholder="Digite seu email" required>
+      </label>
+      <label class="login-field">Senha
+        <span class="password-control">
+          <input name="password" type="password" autocomplete="current-password" placeholder="Sua senha" required>
+          <button class="password-toggle" type="button" aria-label="Mostrar senha" aria-pressed="false">◉</button>
+        </span>
+      </label>
+      <button class="orange login-submit" type="submit">ENTRAR</button>
+      <div class="or"><span></span><b>OU</b><span></span></div>
+      <button class="orange login-register" type="button" data-page="cadastro">Criar minha conta</button>
+    </form>
+  </section>
 
-  <section class="page register" id="cadastro"><h1>Crie sua conta</h1><form class="form-card" data-go="catalogo"><label>Nome e sobrenome<input placeholder="Digite seu nome e sobrenome" required></label><label>CPF<input placeholder="Digite o seu CPF" required></label><label>E-mail<input type="email" placeholder="Digite seu e-mail" required></label><label>Celular<input placeholder="DDD + Celular" required></label><div class="two-fields"><label>Senha<input type="password" placeholder="Digite sua senha" required></label><label>Confirmar a senha<input type="password" placeholder="Confirmar sua senha" required></label></div><div class="password-rules"><p>Padrão de senha</p><ul><li>Mínimo 8 caracteres</li><li>Letra Maiúscula</li><li>Letra Minúscula</li><li>Caractere Especial</li></ul></div><label class="checkbox"><input type="checkbox" required> Concordo com os <a href="#">termos e condições</a></label><button class="orange" type="submit">Cadastrar</button></form><footer></footer></section>
+  <!-- CADASTRO -->
+  <section class="page register" id="cadastro" aria-labelledby="register-title">
+    <div class="register-main">
+      <h1 id="register-title">Crie sua conta</h1>
+      <form class="form-card" data-go="catalogo">
+        <label>Nome e sobrenome<input name="nome" autocomplete="name" placeholder="Digite seu nome e sobrenome" required></label>
+        <label>CPF<input name="cpf" inputmode="numeric" placeholder="Digite o seu CPF" required></label>
+        <label>E-mail<input name="email" type="email" autocomplete="email" placeholder="Digite seu e-mail" required></label>
+        <label>Celular<input name="celular" inputmode="tel" autocomplete="tel" placeholder="DDD + Celular" required></label>
+        <div class="two-fields">
+          <label>Senha<span class="password-control"><input name="senha" type="password" autocomplete="new-password" placeholder="Digite sua senha" required><button class="password-toggle" type="button" aria-label="Mostrar senha" aria-pressed="false">◉</button></span></label>
+          <label>Confirmar a senha<span class="password-control"><input name="confirmarSenha" type="password" autocomplete="new-password" placeholder="Confirmar sua senha" required><button class="password-toggle" type="button" aria-label="Mostrar senha" aria-pressed="false">◉</button></span></label>
+        </div>
+        <div class="password-rules">
+          <p>Padrão de senha</p>
+          <ul><li>Mínimo 8 caracteres</li><li>Letra Minúscula</li><li>Letra Maiúscula</li><li>Caractere Especial</li></ul>
+        </div>
+        <label class="checkbox"><input type="checkbox" required><span>Concordo com os <a href="#" data-static-link>termos e condições</a></span></label>
+        <button class="orange" type="submit">Cadastrar</button>
+      </form>
+    </div>
+    <footer></footer>
+  </section>
 
-  <section class="page" id="catalogo"><header class="header"><button class="brand" data-page="catalogo"><img src="assets/logo.png" alt="Lê+"></button><label class="search"><input placeholder="Busque por títulos ou autores"><img src="assets/lupa.png" alt=""></label><button class="profile" data-page="perfil"><img src="assets/profile.png" alt=""><span>Fazer<br>Login ou Cadastro</span></button><button class="cart-icon" data-modal="cart"><img src="assets/books.png" alt="Livros selecionados"><i>1</i></button></header><nav><button>Livros</button><button>Gibis</button><button>Mangá</button><button>Revista</button></nav><div class="catalog-content"><aside class="filters"><h3>Categorias</h3><section><b>Faixa etária</b><small>Infantil<br>Jovem<br>Adulto</small></section><section><b>Gêneros</b><small>Romance<br>Suspense<br>Terror<br>Aventura<br>Turismo<br>Drama</small></section><section><b>Tipo</b><small>Acadêmico<br>Profissional<br>Religioso</small></section><section><b>Ano</b><small>Anos 2000 a anterior<br>Anos 2010<br>Anos 2020</small></section><img src="assets/logo_completa.png" alt="Lê+"></aside><div class="books"><article class="book"><div class="cover">Geistige<br>Begegnung</div><h2>Ukraine</h2><p>Autor: Geistige Begegnung</p><p class="available">Conservação: Bom Estado</p><div><button data-page="detalhe">Ver detalhes</button><button data-modal="confirm">Alugar</button></div></article><article class="book"><div class="cover">Geistige<br>Begegnung</div><h2>Ukraine</h2><p>Autor: Geistige Begegnung</p><p class="available">Conservação: Bom Estado</p><div><button data-page="detalhe">Ver detalhes</button><button data-modal="confirm">Alugar</button></div></article><article class="book"><div class="cover">Geistige<br>Begegnung</div><h2>Ukraine</h2><p>Autor: Geistige Begegnung</p><p class="available">Conservação: Bom Estado</p><div><button data-page="detalhe">Ver detalhes</button><button data-modal="confirm">Alugar</button></div></article><article class="book"><div class="cover">Geistige<br>Begegnung</div><h2>Ukraine</h2><p>Autor: Geistige Begegnung</p><p class="available">Conservação: Bom Estado</p><div><button data-page="detalhe">Ver detalhes</button><button data-modal="confirm">Alugar</button></div></article><article class="book unavailable"><div class="cover">Geistige<br>Begegnung</div><b>INDISPONÍVEL</b><h2>Ukraine</h2><p>Autor: Geistige Begegnung</p><div><button data-page="detalhe">Ver detalhes</button></div></article><article class="book unavailable"><div class="cover">Geistige<br>Begegnung</div><b>INDISPONÍVEL</b><h2>Ukraine</h2><p>Autor: Geistige Begegnung</p><div><button data-page="detalhe">Ver detalhes</button></div></article></div></div><button class="load-more">Carregar mais</button><footer></footer></section>
+  <!-- CATÁLOGO -->
+  <section class="page" id="catalogo" aria-label="Catálogo de livros">
+    <header class="header">
+      <button class="brand" type="button" data-page="catalogo" aria-label="Página inicial"><img src="assets/logo.png" alt="Lê+"></button>
+      <label class="search"><span class="sr-only">Buscar livros</span><input type="search" placeholder="Busque por títulos ou autores"><img src="assets/lupa.png" alt=""></label>
+      <button class="profile" type="button" data-page="perfil"><img src="assets/profile.png" alt=""><span>Fazer<br>Login ou Cadastro</span></button>
+      <button class="cart-icon" type="button" data-modal="cart" aria-label="Abrir livros selecionados"><img src="assets/books.png" alt=""><i class="cart-count">2</i></button>
+    </header>
+    <nav class="category-nav" aria-label="Tipos de publicação">
+      <button type="button" data-kind="Livro" class="is-current">Livros</button>
+      <button type="button" data-kind="Gibi">Gibis</button>
+      <button type="button" data-kind="Mangá">Mangá</button>
+      <button type="button" data-kind="Revista">Revista</button>
+    </nav>
+    <div class="catalog-content">
+      <aside class="filters" aria-label="Filtros do catálogo">
+        <h2>Categorias</h2>
+        <section><b>Faixa etária</b><div class="filter-options" data-filter-group="age"></div></section>
+        <section><b>Gêneros</b><div class="filter-options" data-filter-group="genre"></div></section>
+        <section><b>Tipo</b><div class="filter-options" data-filter-group="type"></div></section>
+        <section><b>Ano</b><div class="filter-options" data-filter-group="year"></div></section>
+        <img class="filter-logo" src="assets/logo_completa.png" alt="Lê+ Biblioteca Escolar">
+      </aside>
+      <div class="books" aria-live="polite">
+        <article class="book" data-age="Adulto" data-genre="Turismo" data-type="Acadêmico" data-kind="Livro" data-year="Anos 60 e 70" data-title="Ukraine" data-author="Geistige Begegnung">
+          <div class="book-top"><h2>Ukraine</h2><button class="star" type="button" aria-label="Favoritar Ukraine" aria-pressed="false">☆</button></div>
+          <div class="book-body"><img class="book-cover" src="assets/livro_ukraine_exemplo.png" alt="Capa do livro Ukraine"><div class="book-copy"><div class="book-tags"><span>Livro</span><span>Turismo</span></div><p>Autor: Geistige Begegnung</p><p>Ano: 1970</p><p>Conservação: <em>Bom Estado</em></p></div></div>
+          <div class="book-actions"><button type="button" data-page="detalhe">Ver detalhes</button><button type="button" data-rent="Ukraine">Alugar</button></div>
+        </article>
+        <article class="book" data-age="Adulto" data-genre="Turismo" data-type="Acadêmico" data-kind="Livro" data-year="Anos 60 e 70" data-title="Ukraine" data-author="Geistige Begegnung">
+          <div class="book-top"><h2>Ukraine</h2><button class="star" type="button" aria-label="Favoritar Ukraine" aria-pressed="false">☆</button></div>
+          <div class="book-body"><img class="book-cover" src="assets/livro_ukraine_exemplo.png" alt="Capa do livro Ukraine"><div class="book-copy"><div class="book-tags"><span>Livro</span><span>Turismo</span></div><p>Autor: Geistige Begegnung</p><p>Ano: 1970</p><p>Conservação: <em>Bom Estado</em></p></div></div>
+          <div class="book-actions"><button type="button" data-page="detalhe">Ver detalhes</button><button type="button" data-rent="Ukraine">Alugar</button></div>
+        </article>
+        <article class="book" data-age="Adulto" data-genre="Turismo" data-type="Acadêmico" data-kind="Livro" data-year="Anos 60 e 70" data-title="Ukraine" data-author="Geistige Begegnung">
+          <div class="book-top"><h2>Ukraine</h2><button class="star" type="button" aria-label="Favoritar Ukraine" aria-pressed="false">☆</button></div>
+          <div class="book-body"><img class="book-cover" src="assets/livro_ukraine_exemplo.png" alt="Capa do livro Ukraine"><div class="book-copy"><div class="book-tags"><span>Livro</span><span>Turismo</span></div><p>Autor: Geistige Begegnung</p><p>Ano: 1970</p><p>Conservação: <em>Bom Estado</em></p></div></div>
+          <div class="book-actions"><button type="button" data-page="detalhe">Ver detalhes</button><button type="button" data-rent="Ukraine">Alugar</button></div>
+        </article>
+        <article class="book" data-age="Adulto" data-genre="Turismo" data-type="Acadêmico" data-kind="Livro" data-year="Anos 60 e 70" data-title="Ukraine" data-author="Geistige Begegnung">
+          <div class="book-top"><h2>Ukraine</h2><button class="star" type="button" aria-label="Favoritar Ukraine" aria-pressed="false">☆</button></div>
+          <div class="book-body"><img class="book-cover" src="assets/livro_ukraine_exemplo.png" alt="Capa do livro Ukraine"><div class="book-copy"><div class="book-tags"><span>Livro</span><span>Turismo</span></div><p>Autor: Geistige Begegnung</p><p>Ano: 1970</p><p>Conservação: <em>Bom Estado</em></p></div></div>
+          <div class="book-actions"><button type="button" data-page="detalhe">Ver detalhes</button><button type="button" data-rent="Ukraine">Alugar</button></div>
+        </article>
+        <article class="book" data-age="Adulto" data-genre="Turismo" data-type="Acadêmico" data-kind="Livro" data-year="Anos 60 e 70" data-title="Ukraine" data-author="Geistige Begegnung">
+          <div class="book-top"><h2>Ukraine</h2></div>
+          <div class="book-body"><img class="book-cover" src="assets/livro_ukraine_exemplo.png" alt="Capa do livro Ukraine"><div class="book-copy"><div class="book-tags"><span>Livro</span><span>Turismo</span></div><p>Autor: Geistige Begegnung</p><p>Ano: 1970</p><p>Conservação: <em>Bom Estado</em></p></div></div>
+          <div class="book-actions"><button type="button" data-page="detalhe">Ver detalhes</button><button type="button" data-rent="Ukraine">Alugar</button></div>
+        </article>
+        <article class="book" data-age="Adulto" data-genre="Turismo" data-type="Acadêmico" data-kind="Livro" data-year="Anos 60 e 70" data-title="Ukraine" data-author="Geistige Begegnung">
+          <div class="book-top"><h2>Ukraine</h2></div>
+          <div class="book-body"><img class="book-cover" src="assets/livro_ukraine_exemplo.png" alt="Capa do livro Ukraine"><div class="book-copy"><div class="book-tags"><span>Livro</span><span>Turismo</span></div><p>Autor: Geistige Begegnung</p><p>Ano: 1970</p><p>Conservação: <em>Bom Estado</em></p></div></div>
+          <div class="book-actions"><button type="button" data-page="detalhe">Ver detalhes</button><button type="button" data-rent="Ukraine">Alugar</button></div>
+        </article>
+        <article class="book unavailable" data-age="Adulto" data-genre="Turismo" data-type="Acadêmico" data-kind="Livro" data-year="Anos 60 e 70" data-title="Ukraine" data-author="Geistige Begegnung">
+          <div class="unavailable-label">INDISPONÍVEL</div><div class="book-top"><h2>Ukraine</h2></div>
+          <div class="book-body"><img class="book-cover" src="assets/livro_ukraine_exemplo.png" alt="Capa do livro Ukraine"><div class="book-copy"><div class="book-tags"><span>Livro</span><span>Turismo</span></div><p>Autor: Geistige Begegnung</p><p>Ano: 1970</p><p>Conservação: <em>Bom Estado</em></p></div></div>
+          <div class="book-actions"><button type="button" data-page="detalhe-indisponivel">Ver detalhes</button></div>
+        </article>
+        <article class="book unavailable" data-age="Adulto" data-genre="Turismo" data-type="Acadêmico" data-kind="Livro" data-year="Anos 60 e 70" data-title="Ukraine" data-author="Geistige Begegnung">
+          <div class="unavailable-label">INDISPONÍVEL</div><div class="book-top"><h2>Ukraine</h2></div>
+          <div class="book-body"><img class="book-cover" src="assets/livro_ukraine_exemplo.png" alt="Capa do livro Ukraine"><div class="book-copy"><div class="book-tags"><span>Livro</span><span>Turismo</span></div><p>Autor: Geistige Begegnung</p><p>Ano: 1970</p><p>Conservação: <em>Bom Estado</em></p></div></div>
+          <div class="book-actions"><button type="button" data-page="detalhe-indisponivel">Ver detalhes</button></div>
+        </article>
+      </div>
+    </div>
+    <button class="load-more" type="button">Carregar mais</button>
+    <footer></footer>
+  </section>
 
-  <section class="page" id="detalhe"><header class="header"><button class="brand" data-page="catalogo"><img src="assets/logo.png" alt="Lê+"></button><label class="search"><input placeholder="Busque por títulos ou autores"><img src="assets/lupa.png" alt=""></label><button class="profile" data-page="perfil"><img src="assets/profile.png" alt=""><span>Olá,<br>User!</span></button><button class="cart-icon" data-modal="cart"><img src="assets/books.png" alt="Livros selecionados"><i>1</i></button><button class="menu-icon" data-modal="history"><img src="assets/menu.png" alt="Histórico"></button></header><article class="detail"><div class="cover cover--large">Geistige<br>Begegnung</div><div class="detail-info"><div><span class="tag">Livro</span><span class="tag">Turismo</span><button class="star">☆</button></div><h1>Ukraine</h1><p><b>Autor:</b> Geistige Begegnung</p><p><b>Editora:</b> Ver Curiosidades</p><p><b>Ano:</b> 1970</p><p>Conservação da Capa: <em>Bom Estado</em></p><p>Conservação do Miolo: <em>Bom Estado</em></p><aside>Quantidade de exemplares alugados atualmente: <b>7</b><br>Quantidade de exemplares disponível para aluguel: <em>3</em></aside></div><button class="rent-button" data-modal="confirm">Alugar</button></article><footer></footer></section>
+  <!-- DETALHE DISPONÍVEL -->
+  <section class="page" id="detalhe" aria-label="Detalhes do livro Ukraine">
+    <header class="header">
+      <button class="brand" type="button" data-page="catalogo" aria-label="Página inicial"><img src="assets/logo.png" alt="Lê+"></button>
+      <label class="search"><span class="sr-only">Buscar livros</span><input type="search" placeholder="Busque por títulos ou autores"><img src="assets/lupa.png" alt=""></label>
+      <button class="profile" type="button" data-page="perfil"><img src="assets/profile.png" alt=""><span>Olá,<br>User!</span></button>
+      <button class="cart-icon" type="button" data-modal="cart" aria-label="Abrir livros selecionados"><img src="assets/books.png" alt=""><i class="cart-count">2</i></button>
+      <button class="menu-icon" type="button" data-modal="history" aria-label="Abrir histórico"><img src="assets/menu.png" alt=""></button>
+    </header>
+    <article class="detail">
+      <img class="detail-cover" src="assets/livro_ukraine_exemplo.png" alt="Capa do livro Ukraine">
+      <div class="detail-info">
+        <div class="detail-tags"><span class="tag">Livro</span><span class="tag">Turismo</span><button class="star" type="button" aria-label="Favoritar Ukraine" aria-pressed="false">☆</button></div>
+        <h1>Ukraine</h1>
+        <p><b>Autor:</b> Geistige Begegnung</p>
+        <p><b>Editora:</b> <strong>Ver Curiosidades</strong></p>
+        <p><b>Ano:</b> 1970</p>
+        <p>Conservação da Capa: <em>Bom Estado</em></p>
+        <p>Conservação do Miolo: <em>Bom Estado</em></p>
+        <aside class="stock-info"><p>Quantidade de exemplares alugados atualmente: <b>7</b></p><p>Quantidade de exemplares disponivel para aluguel: <em>3</em></p></aside>
+      </div>
+      <button class="rent-button" type="button" data-rent="Ukraine">Alugar</button>
+    </article>
+    <footer></footer>
+  </section>
 
-  <section class="page" id="perfil"><header class="title-header">PERFIL DO ALUNO<button class="menu-icon" data-modal="history"><img src="assets/menu.png" alt="Histórico"></button></header><div class="profile-content"><section class="panel"><h2>Meus dados</h2><label>Nome:<input value="User"></label><label>E-mail:<input value="User@gmail.com"></label><label>Celular:<span><input class="ddd" value="11"><input value="99999-9999"></span></label><button class="orange save">Salvar Alterações</button></section><section class="panel loans"><h2>Gerenciar empréstimos</h2><article><div class="cover tiny">Geistige</div><p><b>Ukraine</b><br><small>Autor: Geistige Begegnung<br>Gênero: Turismo</small><br><em>Retirado 22/12/2026 | Ser devolvido 29/12/2026</em></p><button>Estender prazo</button></article><article><div class="cover tiny">Geistige</div><p><b>Ukraine</b><br><small>Autor: Geistige Begegnung<br>Gênero: Turismo</small><br><em>Retirado 15/12/2026 | Ser devolvido 22/12/2026</em></p><strong>ATRASADO</strong></article><button class="rent-book" data-page="catalogo">＋<span>Alugar livro</span></button></section><p class="warning">⚠ Livro “Ukraine” está com atraso de 1 dia.</p><section class="panel"><h2>Livros Favoritados</h2><div class="favorite-grid"><article class="favorite"><div class="cover tiny">Geistige</div><small>Ukraine<br>Autor: Geistige Begegnung<br>Gênero: Turismo</small></article><article class="favorite"><div class="cover tiny">Geistige</div><small>Ukraine<br>Autor: Geistige Begegnung<br>Gênero: Turismo</small></article><article class="favorite"><div class="cover tiny">Geistige</div><small>Ukraine<br>Autor: Geistige Begegnung<br>Gênero: Turismo</small></article><article class="favorite"><div class="cover tiny">Geistige</div><small>Ukraine<br>Autor: Geistige Begegnung<br>Gênero: Turismo</small></article><article class="favorite"><div class="cover tiny">Geistige</div><small>Ukraine<br>Autor: Geistige Begegnung<br>Gênero: Turismo</small></article><article class="favorite"><div class="cover tiny">Geistige</div><small>Ukraine<br>Autor: Geistige Begegnung<br>Gênero: Turismo</small></article></div><button class="load-more">Carregar mais</button></section></div><footer></footer></section>
+  <!-- DETALHE INDISPONÍVEL -->
+  <section class="page" id="detalhe-indisponivel" aria-label="Detalhes do livro indisponível">
+    <header class="header">
+      <button class="brand" type="button" data-page="catalogo" aria-label="Página inicial"><img src="assets/logo.png" alt="Lê+"></button>
+      <label class="search"><span class="sr-only">Buscar livros</span><input type="search" placeholder="Busque por títulos ou autores"><img src="assets/lupa.png" alt=""></label>
+      <button class="profile" type="button" data-page="perfil"><img src="assets/profile.png" alt=""><span>Olá,<br>User!</span></button>
+      <button class="cart-icon" type="button" data-modal="cart" aria-label="Abrir livros selecionados"><img src="assets/books.png" alt=""><i class="cart-count">2</i></button>
+      <button class="menu-icon" type="button" data-modal="history" aria-label="Abrir histórico"><img src="assets/menu.png" alt=""></button>
+    </header>
+    <article class="detail">
+      <img class="detail-cover" src="assets/livro_ukraine_exemplo.png" alt="Capa do livro Chupa Bola">
+      <div class="detail-info">
+        <div class="detail-tags"><span class="tag">Livro</span><span class="tag">Turismo</span><button class="star" type="button" aria-label="Favoritar Chupa Bola" aria-pressed="false">☆</button></div>
+        <h1>Chupa Bola</h1>
+        <p><b>Autor:</b> Geistige Begegnung</p>
+        <p><b>Editora:</b> <strong>Ver Curiosidades</strong></p>
+        <p><b>Ano:</b> 1970</p>
+        <p>Conservação da Capa: <em>Bom Estado</em></p>
+        <p>Conservação do Miolo: <em>Bom Estado</em></p>
+        <aside class="stock-info unavailable-stock"><p>Quantidade de exemplares alugados atualmente: <b>10</b></p><p>Quantidade de exemplares disponivel para aluguel: <em>0</em></p></aside>
+      </div>
+      <div class="unavailable-action">INDISPONÍVEL</div>
+    </article>
+    <footer></footer>
+  </section>
 
-  <section class="page" id="painel"><header class="title-header">PAINEL BIBLIOTECÁRIO</header><p class="panel-intro">Gerencie as devoluções e os atrasos dos alunos da biblioteca</p><div class="dashboard"><div><small>Devoluções pendentes</small><b>08</b></div><div><small>Empréstimos em atraso</small><b>03</b></div><div><small>Multas pendentes</small><b>03</b></div></div><div class="admin-content"><section class="admin-card"><h2>Registrar devolução</h2><small>Localize o empréstimo e confirme a devolução do livro</small><input placeholder="Buscar por aluno, livro ou matrícula..."></section><section class="admin-card"><h2>Empréstimos</h2><h3>ALUNO | LIVRO | VENCIMENTO | SITUAÇÃO</h3><article>Maria Clara <button>Devolver</button><small>O Pequeno Príncipe - 09/01/2026</small></article><article>João Pedro <button>Devolver</button><small>Dom Casmurro - 01/01/2026</small></article><article>Bianca Souza <button>Devolver</button><small>Clean Code - 05/01/2026</small></article></section><section class="admin-card"><h2>Confirmar livros emprestados</h2><h3>ALUNO | LIVRO | DATA</h3><article>Maria Lúcia <button>Confirmar</button><small>Ukraine - Retirado 12/12/2026</small></article><article>Carolina Santos <button>Confirmar</button><small>O Senhor dos Anéis - Retirado 09/12/2026</small></article></section><section class="admin-card"><h2>Aplicar multas por atraso</h2><h3>ALUNO | LIVRO | VALOR | AÇÃO</h3><article>Maria Clara <button>Aplicar</button><small>O Pequeno Príncipe - Valor: R$ 10,-</small></article><article>Rafael Costa <button>Aplicar</button><small>1984 - Valor: R$ 5,-</small></article></section></div></section>
+  <!-- PERFIL DO ALUNO -->
+  <section class="page" id="perfil" aria-label="Perfil do aluno">
+    <header class="title-header">PERFIL DO ALUNO<button class="menu-icon" type="button" data-modal="history" aria-label="Abrir histórico"><img src="assets/menu.png" alt=""></button></header>
+    <div class="profile-content">
+      <section class="panel profile-data">
+        <h2>Meus dados</h2>
+        <label>Nome:<input value="User" autocomplete="name"></label>
+        <label>E-mail:<input value="User@gmail.com" type="email" autocomplete="email"></label>
+        <label>Celular:<span class="phone-inputs"><input class="ddd" value="11" inputmode="numeric" aria-label="DDD"><input value="99999-9999" inputmode="tel" aria-label="Celular"></span></label>
+        <button class="orange save" type="button">Salvar Alterações</button>
+      </section>
+      <section class="panel loans">
+        <h2>Gerenciar emprestimos</h2>
+        <article class="loan-row"><img class="tiny-cover" src="assets/livro_ukraine_exemplo.png" alt="Ukraine"><div class="loan-copy"><b>Ukraine</b><small>Autor: Geistige Begegnung<br>Gênero: Turismo</small><em>Retirado 22/12/2026 | Ser devolvido 29/12/2026</em></div><button type="button" class="extend-button">Extender prazo</button></article>
+        <article class="loan-row"><img class="tiny-cover" src="assets/livro_ukraine_exemplo.png" alt="Ukraine"><div class="loan-copy"><b>Ukraine</b><small>Autor: Geistige Begegnung<br>Gênero: Turismo</small><em>Retirado 15/12/2026 | Ser devolvido 22/12/2026</em></div><strong class="overdue-label">ATRASADO</strong></article>
+        <button class="rent-book" type="button" data-page="catalogo"><span class="rent-book-icon">＋</span><b>Alugar livro</b></button>
+      </section>
+      <p class="warning">Livro “Ukraine” esta com atraso de 1 dia.</p>
+      <section class="panel favorites-panel">
+        <h2>Livros Favoritados</h2>
+        <div class="favorite-grid">
+          <article class="favorite"><img class="tiny-cover" src="assets/livro_ukraine_exemplo.png" alt="Ukraine"><div><b>Ukraine</b><small>Autor: Geistige Begegnung<br>Gênero: Turismo</small></div></article>
+          <article class="favorite"><img class="tiny-cover" src="assets/livro_ukraine_exemplo.png" alt="Ukraine"><div><b>Ukraine</b><small>Autor: Geistige Begegnung<br>Gênero: Turismo</small></div></article>
+          <article class="favorite"><img class="tiny-cover" src="assets/livro_ukraine_exemplo.png" alt="Ukraine"><div><b>Ukraine</b><small>Autor: Geistige Begegnung<br>Gênero: Turismo</small></div></article>
+          <article class="favorite"><img class="tiny-cover" src="assets/livro_ukraine_exemplo.png" alt="Ukraine"><div><b>Ukraine</b><small>Autor: Geistige Begegnung<br>Gênero: Turismo</small></div></article>
+          <article class="favorite"><img class="tiny-cover" src="assets/livro_ukraine_exemplo.png" alt="Ukraine"><div><b>Ukraine</b><small>Autor: Geistige Begegnung<br>Gênero: Turismo</small></div></article>
+          <article class="favorite"><img class="tiny-cover" src="assets/livro_ukraine_exemplo.png" alt="Ukraine"><div><b>Ukraine</b><small>Autor: Geistige Begegnung<br>Gênero: Turismo</small></div></article>
+        </div>
+        <button class="load-more" type="button">Carregar mais</button>
+      </section>
+    </div>
+    <footer></footer>
+  </section>
+
+  <!-- PAINEL DO BIBLIOTECÁRIO -->
+  <section class="page librarian-page" id="painel" aria-label="Painel do bibliotecário">
+    <header class="title-header">PAINEL BIBLIOTECÁRIO</header>
+    <p class="panel-intro">Gerencie as devoluções e os atrasos dos alunos da biblioteca</p>
+    <div class="dashboard">
+      <article><small>Devoluções pendentes</small><b>08</b></article>
+      <article><small>Em atraso</small><b>03</b></article>
+      <article><small>Multas pendentes</small><b>03</b></article>
+    </div>
+    <div class="admin-content">
+      <section class="admin-card">
+        <h2>Registrar devolução</h2><p>Localize o empréstimo e confirme o recebimento do livro</p>
+        <label class="sr-only" for="return-search">Buscar empréstimo</label><input id="return-search" class="admin-search" type="search" placeholder="Buscar por aluno, livro ou matrícula...">
+        <div class="admin-section-heading"><h3>Empréstimos</h3><span>04 registros</span></div>
+        <div class="admin-table-head four-cols"><span>ALUNO | LIVRO | VENCIMENTO | SITUAÇÃO</span></div>
+        <article class="admin-row"><div><b>Maria Clara</b><small>O Pequeno Príncipe - 26/11/2026</small><em>Atrasado - 5 dias</em></div><button type="button">Devolver</button></article>
+        <article class="admin-row"><div><b>João Pedro</b><small>Dom Casmurro - 01/12/2026</small><em>Vence hoje</em></div><button type="button">Devolver</button></article>
+        <article class="admin-row"><div><b>Bianca Souza</b><small>Clean Code - 03/12/2026</small><em>No prazo</em></div><button type="button">Devolver</button></article>
+        <article class="admin-row"><div><b>Ana Maria</b><small>Jujutsu Kaizen Vol.0</small><em>Atrasado - 2 dias</em></div><button type="button">Devolver</button></article>
+      </section>
+      <section class="admin-card">
+        <h2>Confirmar livros emprestados</h2><p>Confirme o empréstimo do livro</p>
+        <div class="admin-table-head"><span>ALUNO | LIVRO | DATA</span></div>
+        <article class="admin-row"><div><b>Maria Letícia</b><small>Ukraine</small><em>Retirado 22/12/2026 | Ser devolvido 29/12/2026</em></div><button type="button">Confirmar</button></article>
+        <article class="admin-row"><div><b>Camila Santos</b><small>Soul Eater Vol. 02</small><em>Retirado 02/11/2026 | Ser devolvido 09/12/2026</em></div><button type="button">Confirmar</button></article>
+        <article class="admin-row"><div><b>Gabriel Ramon</b><small>Viber Coder</small><em>Retirado 13/10/2026 | Ser devolvido 20/12/2026</em></div><button type="button">Confirmar</button></article>
+      </section>
+      <section class="admin-card">
+        <h2>Aplicar multas por atraso</h2><p>Informe o valor da multa e confirme sua aplicação</p>
+        <div class="admin-table-head five-cols"><span>ALUNO | LIVRO | ATRASO | VALOR | AÇÃO</span></div>
+        <article class="admin-row fine-row"><div><b>Maria Clara</b><small>O Pequeno Príncipe</small><em>5 dias</em><span>Valor: R$ ...</span></div><button type="button">Aplicar</button></article>
+        <article class="admin-row fine-row"><div><b>Rafael Costa</b><small>1984</small><em>3 dias</em><span>Valor: R$ ...</span></div><button type="button">Aplicar</button></article>
+        <article class="admin-row fine-row"><div><b>Ana Maria</b><small>Jujutsu Kaizen Vol.0</small><em>2 dias</em><span>Valor: R$ ...</span></div><button type="button">Aplicar</button></article>
+      </section>
+    </div>
+  </section>
 </main>
 
-<div class="modal" id="cart"><div class="modal-card"><button class="close" data-close>×</button><h2>Livros para alugar</h2><p>Você pode alugar até 3 livros por vez.</p><article class="cart-row"><div class="cover tiny">Geistige</div><span><b>Ukraine</b><br><small>Autor: Geistige Begegnung</small></span><button>Remover</button></article><button class="orange full" data-modal="confirm">Continuar aluguel</button></div></div>
-<div class="modal" id="history"><div class="modal-card"><button class="close" data-close>×</button><h2>Histórico de livros alugados</h2><article class="history-row"><b>O Pequeno Príncipe</b><span>Devolvido em 16/09/2026</span></article><article class="history-row"><b>Capitães da Areia</b><span>Devolvido em 24/07/2026</span></article><article class="history-row"><b>Vidas Secas</b><span>Devolvido em 05/06/2026</span></article></div></div>
-<div class="modal" id="confirm"><div class="modal-card centered"><h2>Confirmar aluguel?</h2><p>Você confirma que deseja reservar este livro?</p><div><button class="muted" data-close>Cancelar</button><button class="orange" id="confirm-rental">Confirmar</button></div></div></div>
-<div class="modal" id="success"><div class="modal-card centered"><button class="close" data-close>×</button><div class="success">✓</div><h2>Aluguel confirmado!</h2><p>Seu livro está reservado. Vá até a biblioteca para retirá-lo e informe seu CPF ao bibliotecário.</p></div></div>
+<!-- MODAIS -->
+<div class="modal" id="cart" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+  <div class="modal-card"><button class="close" type="button" data-close aria-label="Fechar">×</button><h2 id="cart-title">Livros para alugar</h2><p>Você pode alugar até 3 livros por vez.</p><div class="cart-items"></div><button class="orange full" type="button" data-modal="confirm">Continuar aluguel</button></div>
+</div>
+<div class="modal" id="history" role="dialog" aria-modal="true" aria-labelledby="history-title">
+  <div class="modal-card"><button class="close" type="button" data-close aria-label="Fechar">×</button><h2 id="history-title">Histórico de livros alugados</h2><article class="history-row"><b>O Pequeno Príncipe</b><span>Devolvido em 16/09/2026</span></article><article class="history-row"><b>Capitães da Areia</b><span>Devolvido em 24/07/2026</span></article><article class="history-row"><b>Vidas Secas</b><span>Devolvido em 05/06/2026</span></article></div>
+</div>
+<div class="modal" id="confirm" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+  <div class="modal-card centered"><button class="close" type="button" data-close aria-label="Fechar">×</button><h2 id="confirm-title">Confirmar aluguel?</h2><p>Você confirma que deseja reservar este livro?</p><div class="modal-actions"><button class="muted" type="button" data-close>Cancelar</button><button class="orange" type="button" id="confirm-rental">Confirmar</button></div></div>
+</div>
+<div class="modal" id="success" role="dialog" aria-modal="true" aria-labelledby="success-title">
+  <div class="modal-card centered"><button class="close" type="button" data-close aria-label="Fechar">×</button><div class="success">✓</div><h2 id="success-title">Aluguel confirmado!</h2><p>Seu livro está reservado. Vá até a biblioteca para retirá-lo e informe seu CPF ao bibliotecário.</p></div>
+</div>
+<div class="toast" role="status" aria-live="polite"></div>
 <script src="js/app.js"></script>
-</body></html>
+</body>
+</html>
