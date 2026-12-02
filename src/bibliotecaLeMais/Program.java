@@ -10,26 +10,75 @@ import bibliotecaLeMais.service.LivroService;
 import bibliotecaLeMais.service.ReservaService;
 import bibliotecaLeMais.view.LoginView;
 
+import java.awt.Desktop;
 import java.io.IOException;
+import java.io.Reader;
+import java.net.URI;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Arrays;
+import java.util.Properties;
 
 public class Program {
     public static void main(String[] args) throws IOException {
+        carregarConfiguracao();
         AuthService authService = new AuthService();
         LivroService livroService = new LivroService();
         EmprestimoService emprestimoService = new EmprestimoService(livroService);
         ReservaService reservaService = new ReservaService(livroService, new EmprestimoDAO(), new ReservaDAO());
-        EmprestimoController emprestimoController =
-                new EmprestimoController(emprestimoService, authService);
 
         int porta = Integer.parseInt(System.getProperty("biblioteca.api.port", "8080"));
         HttpApiServer apiServer = new HttpApiServer(authService, livroService,
                 emprestimoService, reservaService, porta);
         apiServer.iniciar();
-        System.out.println("API disponível em http://127.0.0.1:" + porta + "/api");
+        String endereco = "http://127.0.0.1:" + apiServer.getPort();
+        System.out.println("=== Biblioteca Lê+ iniciada ===");
+        System.out.println("Frontend: " + endereco + "/");
+        System.out.println("API:      " + endereco + "/api");
+        System.out.println("Saúde:    " + endereco + "/api/health");
+        System.out.println("Rotas iniciais: POST /api/auth/login | POST /api/usuarios | GET /api/livros");
+        System.out.println("              GET /api/exemplares | GET /api/emprestimos/atrasos | GET /api/reservas?alunoId={id}");
+        System.out.println(System.getProperty("biblioteca.chave.bibliotecario", "").isBlank()
+                ? "Chave de cadastro de bibliotecário: não configurada; revise biblioteca.properties."
+                : "Chave de cadastro de bibliotecário: configurada (valor não exibido).");
+        System.out.println("Mantenha este processo aberto. Encerre com Ctrl+C.");
 
-        if (args.length > 0 && "--api-only".equals(args[0])) {
+        if (!Arrays.asList(args).contains("--api-only")
+                && Boolean.parseBoolean(System.getProperty("biblioteca.abrir.navegador", "true"))) {
+            abrirNavegador(endereco);
+        }
+        if (Arrays.asList(args).contains("--console")) {
+            EmprestimoController emprestimoController = new EmprestimoController(emprestimoService, authService);
+            new LoginView(authService, emprestimoController).exibirLogin();
+        }
+    }
+
+    private static void carregarConfiguracao() throws IOException {
+        Path arquivo = Path.of(System.getProperty("biblioteca.config", "biblioteca.properties"));
+        if (!Files.isRegularFile(arquivo)) {
             return;
         }
-        new LoginView(authService, emprestimoController).exibirLogin();
+        Properties propriedades = new Properties();
+        try (Reader reader = Files.newBufferedReader(arquivo, StandardCharsets.UTF_8)) {
+            propriedades.load(reader);
+        }
+        propriedades.forEach((chave, valor) -> {
+            if (System.getProperty(chave.toString()) == null) {
+                System.setProperty(chave.toString(), valor.toString());
+            }
+        });
+    }
+
+    private static void abrirNavegador(String endereco) {
+        try {
+            if (Desktop.isDesktopSupported() && Desktop.getDesktop().isSupported(Desktop.Action.BROWSE)) {
+                Desktop.getDesktop().browse(URI.create(endereco));
+            } else {
+                System.out.println("Abra o frontend manualmente no navegador: " + endereco + "/");
+            }
+        } catch (Exception e) {
+            System.out.println("Não foi possível abrir o navegador automaticamente. Acesse: " + endereco + "/");
+        }
     }
 }

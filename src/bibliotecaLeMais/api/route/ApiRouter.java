@@ -35,11 +35,31 @@ public final class ApiRouter {
         }
         if (post(metodo, caminho, "/api/usuarios")) {
             Usuario usuario = authService.cadastrarUsuario(new Usuario(0, requerido(parametros, "nome"),
-                    requerido(parametros, "email"), requerido(parametros, "senha"), Perfil.ALUNO));
+                    requerido(parametros, "email"), requerido(parametros, "senha"), Perfil.ALUNO,
+                    parametros.getOrDefault("telefone", "")));
             return resposta(201, ApiJson.usuario(usuario));
         }
+        if (post(metodo, caminho, "/api/usuarios/bibliotecario")) {
+            Usuario usuario = authService.cadastrarBibliotecario(requerido(parametros, "nome"),
+                    requerido(parametros, "email"), requerido(parametros, "senha"),
+                    parametros.getOrDefault("telefone", ""), requerido(parametros, "chave"));
+            return resposta(201, ApiJson.usuario(usuario));
+        }
+        if ("PUT".equalsIgnoreCase(metodo) && caminho.matches("/api/usuarios/\\d+")) {
+            int usuarioId = inteiro(caminho.split("/")[3], "usuarioId");
+            Usuario usuario = authService.atualizarPerfil(usuarioId, requerido(parametros, "nome"),
+                    parametros.getOrDefault("telefone", ""));
+            return resposta(200, ApiJson.usuario(usuario));
+        }
         if (post(metodo, caminho, "/api/auth/login")) {
-            Usuario usuario = authService.login(requerido(parametros, "email"), requerido(parametros, "senha"));
+            String email = requerido(parametros, "email");
+            String senha = requerido(parametros, "senha");
+            Usuario usuario;
+            try {
+                usuario = authService.login(email, senha);
+            } catch (IllegalStateException e) {
+                return resposta(500, ApiJson.erro("Não foi possível efetuar o login. Tente novamente mais tarde."));
+            }
             return usuario == null ? resposta(401, ApiJson.erro("E-mail ou senha inválidos."))
                     : resposta(200, ApiJson.usuario(usuario));
         }
@@ -67,6 +87,14 @@ public final class ApiRouter {
         }
         if (get(metodo, caminho, "/api/emprestimos/atrasos")) {
             return resposta(200, ApiJson.lista(emprestimoService.listarAtrasos(), ApiJson::emprestimo));
+        }
+        if (get(metodo, caminho, "/api/emprestimos")) {
+            if (parametros.containsKey("alunoId")) {
+                int alunoId = inteiro(requerido(parametros, "alunoId"), "alunoId");
+                return resposta(200, ApiJson.lista(
+                        emprestimoService.listarAtivosPorUsuario(alunoId), ApiJson::emprestimo));
+            }
+            return resposta(200, ApiJson.lista(emprestimoService.listarAtivos(), ApiJson::emprestimo));
         }
         if (post(metodo, caminho, "/api/emprestimos")) {
             Usuario aluno = buscarUsuario(inteiro(requerido(parametros, "alunoId"), "alunoId"));

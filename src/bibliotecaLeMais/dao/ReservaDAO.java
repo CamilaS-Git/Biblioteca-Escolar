@@ -20,7 +20,7 @@ public class ReservaDAO {
             + "x.id AS exemplar_id, x.codigo AS exemplar_codigo, x.status AS exemplar_status, "
             + "l.id AS livro_id, l.titulo AS livro_titulo, l.autor AS livro_autor, "
             + "u.id AS usuario_id, u.nome AS usuario_nome, u.email AS usuario_email, "
-            + "u.senha AS usuario_senha, u.perfil AS usuario_perfil "
+            + "u.senha AS usuario_senha, u.perfil AS usuario_perfil, u.telefone AS usuario_telefone "
             + "FROM reservas r JOIN exemplares x ON x.id = r.exemplar_id "
             + "JOIN livros l ON l.id = x.livro_id JOIN usuarios u ON u.id = r.usuario_id ";
 
@@ -150,7 +150,7 @@ public class ReservaDAO {
         exemplar.setStatus(StatusExemplar.valueOf(resultado.getString("exemplar_status")));
         Usuario usuario = new Usuario(resultado.getInt("usuario_id"), resultado.getString("usuario_nome"),
                 resultado.getString("usuario_email"), resultado.getString("usuario_senha"),
-                Perfil.valueOf(resultado.getString("usuario_perfil")));
+                Perfil.valueOf(resultado.getString("usuario_perfil")), resultado.getString("usuario_telefone"));
         Reserva reserva = new Reserva(resultado.getInt("reserva_id"), usuario, exemplar);
         reserva.setAtiva(resultado.getBoolean("ativa"));
         return reserva;
