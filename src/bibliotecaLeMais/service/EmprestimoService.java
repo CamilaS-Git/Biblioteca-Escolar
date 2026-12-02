@@ -1,69 +1,124 @@
 package bibliotecaLeMais.service;
 
-import bibliotecaLeMais.model.*;
+import bibliotecaLeMais.dao.EmprestimoDAO;
+import bibliotecaLeMais.dao.ReservaDAO;
 import bibliotecaLeMais.enums.StatusExemplar;
+import bibliotecaLeMais.enums.Perfil;
+import bibliotecaLeMais.model.Emprestimo;
+import bibliotecaLeMais.model.Exemplar;
+import bibliotecaLeMais.model.Reserva;
+import bibliotecaLeMais.model.Usuario;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
-import java.util.*;
+import java.util.List;
 
 public class EmprestimoService {
     private static final int PRAZO_DIAS = 7;
+    private static final int LIMITE_LIVROS = 3;
     private static final double MULTA_POR_DIA = 2.0;
 
-    private Map<Integer, Exemplar> exemplares = new HashMap<>();
-    private List<Emprestimo> emprestimos = new ArrayList<>();
+    private final LivroService livroService;
+    private final EmprestimoDAO emprestimoDAO;
+    private final ReservaDAO reservaDAO;
 
-    public void cadastrarExemplar(Exemplar exemplar) {
-        exemplares.put(exemplar.getId(), exemplar);
+    public EmprestimoService() {
+        this(new LivroService());
+    }
+
+    public EmprestimoService(LivroService livroService) {
+        this(livroService, new EmprestimoDAO(), new ReservaDAO());
+    }
+
+    public EmprestimoService(LivroService livroService, EmprestimoDAO emprestimoDAO, ReservaDAO reservaDAO) {
+        this.livroService = livroService;
+        this.emprestimoDAO = emprestimoDAO;
+        this.reservaDAO = reservaDAO;
     }
 
     public Emprestimo emprestar(int exemplarId, Usuario aluno) {
-        Exemplar exemplar = exemplares.get(exemplarId);
-
+        validarAluno(aluno);
+        Exemplar exemplar = livroService.buscarExemplar(exemplarId);
         if (exemplar == null) {
-            throw new RuntimeException("Exemplar não encontrado.");
+            throw new IllegalArgumentException("Exemplar não encontrado.");
         }
-        if (exemplar.getStatus() != StatusExemplar.DISPONIVEL) {
-            throw new RuntimeException("Exemplar indisponível.");
+        if (emprestimoDAO.buscarAtivoPorExemplar(exemplarId) != null
+                || exemplar.getStatus() == StatusExemplar.EMPRESTADO) {
+            throw new IllegalStateException("Exemplar indisponível.");
         }
 
-        exemplar.setStatus(StatusExemplar.EMPRESTADO);
+        Reserva reservaAtiva = reservaDAO.buscarAtivaPorExemplar(exemplarId);
+        boolean reservaDoAluno = reservaAtiva != null && reservaAtiva.getUsuario().getId() == aluno.getId();
+        if (exemplar.getStatus() == StatusExemplar.RESERVADO && !reservaDoAluno) {
+            throw new IllegalStateException("Exemplar reservado para outro aluno.");
+        }
+        if (!reservaDoAluno && totalNaConta(aluno.getId()) >= LIMITE_LIVROS) {
+            throw new IllegalStateException("O aluno já atingiu o limite de três livros.");
+        }
+
         Emprestimo emprestimo = new Emprestimo(exemplar, aluno, LocalDate.now().plusDays(PRAZO_DIAS));
-        emprestimos.add(emprestimo);
-        return emprestimo;
+        return emprestimoDAO.salvar(emprestimo, reservaDoAluno ? reservaAtiva.getIdReserva() : null);
     }
 
     public Emprestimo devolver(int exemplarId) {
-        Emprestimo emprestimo = buscarEmprestimoAberto(exemplarId);
+        Emprestimo emprestimo = emprestimoDAO.buscarAtivoPorExemplar(exemplarId);
+        if (emprestimo == null) {
+            throw new IllegalStateException("Não há empréstimo aberto para este exemplar.");
+        }
         LocalDate hoje = LocalDate.now();
 
         long diasAtraso = ChronoUnit.DAYS.between(emprestimo.getDataLimiteDevolver(), hoje);
+        double multa = 0;
         if (diasAtraso > 0) {
-            emprestimo.setMulta(diasAtraso * MULTA_POR_DIA);
+            multa = diasAtraso * MULTA_POR_DIA;
         }
 
-        emprestimo.setDataDevolucao(hoje);
-        emprestimo.getExemplar().setStatus(StatusExemplar.DISPONIVEL);
+        StatusExemplar status = reservaDAO.existeAtivaPorExemplar(exemplarId)
+                ? StatusExemplar.RESERVADO : StatusExemplar.DISPONIVEL;
+        emprestimoDAO.registrarDevolucao(emprestimo, hoje, multa, status);
+        return emprestimo;
+    }
+
+    public Emprestimo renovar(int exemplarId, Usuario aluno) {
+        validarAluno(aluno);
+        Emprestimo emprestimo = emprestimoDAO.buscarAtivoPorExemplar(exemplarId);
+        if (emprestimo == null) {
+            throw new IllegalStateException("Não há empréstimo aberto para este exemplar.");
+        }
+        if (emprestimo.getUsuario().getId() != aluno.getId()) {
+            throw new IllegalStateException("Somente o aluno responsável pelo empréstimo pode renová-lo.");
+        }
+        if (emprestimo.getDataLimiteDevolver().isBefore(LocalDate.now())) {
+            throw new IllegalStateException("Empréstimos atrasados não podem ser renovados.");
+        }
+        if (emprestimo.getRenovacoes() > 0) {
+            throw new IllegalStateException("Este empréstimo já foi renovado.");
+        }
+        Reserva reserva = reservaDAO.buscarAtivaPorExemplar(exemplarId);
+        if (reserva != null && reserva.getUsuario().getId() != aluno.getId()) {
+            throw new IllegalStateException("O exemplar possui uma reserva de outro aluno.");
+        }
+
+        LocalDate novoPrazo = emprestimo.getDataLimiteDevolver().plusDays(PRAZO_DIAS);
+        if (!emprestimoDAO.renovar(emprestimo.getId(), novoPrazo)) {
+            throw new IllegalStateException("Não foi possível renovar este empréstimo.");
+        }
+        emprestimo.setDataLimiteDevolver(novoPrazo);
+        emprestimo.setRenovacoes(emprestimo.getRenovacoes() + 1);
         return emprestimo;
     }
 
     public List<Emprestimo> listarAtrasos() {
-        List<Emprestimo> atrasados = new ArrayList<>();
-        for (Emprestimo e : emprestimos) {
-            if (e.getDataDevolucao() == null && e.getDataLimiteDevolver().isBefore(LocalDate.now())) {
-                atrasados.add(e);
-            }
-        }
-        return atrasados;
+        return emprestimoDAO.listarAtrasos();
     }
 
-    private Emprestimo buscarEmprestimoAberto(int exemplarId) {
-        for (Emprestimo e : emprestimos) {
-            if (e.getExemplar().getId() == exemplarId && e.getDataDevolucao() == null) {
-                return e;
-            }
+    private int totalNaConta(int alunoId) {
+        return emprestimoDAO.contarAtivosPorUsuario(alunoId) + reservaDAO.contarAtivasPorUsuario(alunoId);
+    }
+
+    private void validarAluno(Usuario aluno) {
+        if (aluno == null || aluno.getPerfil() != Perfil.ALUNO) {
+            throw new IllegalArgumentException("A operação exige um usuário com perfil de aluno.");
         }
-        throw new RuntimeException("Não há empréstimo aberto para este exemplar.");
     }
 }
