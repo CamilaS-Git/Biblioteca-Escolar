@@ -8,6 +8,7 @@ import bibliotecaLeMais.service.AuthService;
 import bibliotecaLeMais.service.EmprestimoService;
 import bibliotecaLeMais.service.LivroService;
 import bibliotecaLeMais.service.ReservaService;
+import bibliotecaLeMais.util.DemoDataSeeder;
 import bibliotecaLeMais.view.LoginView;
 
 import java.awt.Desktop;
@@ -23,6 +24,12 @@ import java.util.Properties;
 public class Program {
     public static void main(String[] args) throws IOException {
         carregarConfiguracao();
+        if (Boolean.parseBoolean(System.getProperty("biblioteca.dados.demo", "true"))) {
+            boolean dadosInseridos = DemoDataSeeder.popularSeNecessario();
+            System.out.println(dadosInseridos
+                    ? "Dados demonstrativos incluídos: 10 livros, 25 exemplares, contas e operações de exemplo."
+                    : "Dados demonstrativos já estavam presentes; nenhum registro foi duplicado.");
+        }
         AuthService authService = new AuthService();
         LivroService livroService = new LivroService();
         EmprestimoService emprestimoService = new EmprestimoService(livroService);

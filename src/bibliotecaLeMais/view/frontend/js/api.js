@@ -31,7 +31,7 @@
     books: (query = '') => request(`/livros${query ? `?busca=${encodeURIComponent(query)}` : ''}`),
     createBook: (data) => request('/livros', { method: 'POST', body: data }),
     exemplars: () => request('/exemplares'),
-    createExemplar: (bookId, data) => request(`/livros/${bookId}/exemplares`, { method: 'POST', body: data }),
+    createExemplars: (bookId, data) => request(`/livros/${bookId}/exemplares`, { method: 'POST', body: data }),
     activeLoans: (studentId) => request(`/emprestimos${studentId ? `?alunoId=${studentId}` : ''}`),
     overdueLoans: () => request('/emprestimos/atrasos'),
     borrow: (data) => request('/emprestimos', { method: 'POST', body: data }),

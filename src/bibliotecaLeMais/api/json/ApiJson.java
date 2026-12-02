@@ -37,7 +37,7 @@ public final class ApiJson {
     }
 
     public static String exemplar(Exemplar exemplar) {
-        return "{\"id\":" + exemplar.getId() + ",\"codigo\":" + texto(exemplar.getCodigo())
+        return "{\"id\":" + exemplar.getId() + ",\"codigo\":" + texto(String.valueOf(exemplar.getId()))
                 + ",\"status\":" + texto(exemplar.getStatus().name())
                 + ",\"livro\":" + livro(exemplar.getLivro()) + "}";
     }

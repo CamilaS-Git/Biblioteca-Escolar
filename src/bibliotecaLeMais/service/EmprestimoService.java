@@ -15,6 +15,7 @@ import java.util.List;
 
 public class EmprestimoService {
     private static final int PRAZO_DIAS = 7;
+    private static final int DIAS_ANTECEDENCIA_RENOVACAO = 2;
     private static final int LIMITE_LIVROS = 3;
     private static final double MULTA_POR_DIA = 2.0;
 
@@ -88,8 +89,13 @@ public class EmprestimoService {
         if (emprestimo.getUsuario().getId() != aluno.getId()) {
             throw new IllegalStateException("Somente o aluno responsável pelo empréstimo pode renová-lo.");
         }
-        if (emprestimo.getDataLimiteDevolver().isBefore(LocalDate.now())) {
+        LocalDate hoje = LocalDate.now();
+        if (emprestimo.getDataLimiteDevolver().isBefore(hoje)) {
             throw new IllegalStateException("Empréstimos atrasados não podem ser renovados.");
+        }
+        long diasAteVencimento = ChronoUnit.DAYS.between(hoje, emprestimo.getDataLimiteDevolver());
+        if (diasAteVencimento > DIAS_ANTECEDENCIA_RENOVACAO) {
+            throw new IllegalStateException("A renovação fica disponível nos dois dias anteriores ao vencimento.");
         }
         if (emprestimo.getRenovacoes() > 0) {
             throw new IllegalStateException("Este empréstimo já foi renovado.");

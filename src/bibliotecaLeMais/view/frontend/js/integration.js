@@ -19,6 +19,7 @@ let activeKind = '';
 let toastTimer;
 let searchTimer;
 let searchSequence = 0;
+const pageHistory = [];
 
 function readUser() {
   try {
@@ -44,7 +45,8 @@ function notify(message) {
   toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 3800);
 }
 
-function showPage(id) {
+function showPage(id, addToHistory = true) {
+  const currentPage = one('.page.is-active')?.id;
   if (id === 'painel' && currentUser?.perfil !== 'BIBLIOTECARIO') {
     notify('O painel está disponível para usuários com perfil de bibliotecário.');
     id = 'login';
@@ -57,11 +59,24 @@ function showPage(id) {
   }
   const target = document.getElementById(id);
   if (!target) return;
+  if (addToHistory && currentPage && currentPage !== id) pageHistory.push(currentPage);
   all('.page').forEach((page) => page.classList.toggle('is-active', page === target));
   closeModals();
   window.scrollTo({ top: 0, behavior: 'smooth' });
   if (id === 'perfil') void refreshProfile();
   if (id === 'painel') void refreshAdmin();
+}
+
+function goBack() {
+  const currentPage = one('.page.is-active')?.id;
+  while (pageHistory.length) {
+    const previousPage = pageHistory.pop();
+    if (previousPage === currentPage || (currentUser && previousPage === 'login')) continue;
+    if (!currentUser && ['perfil', 'painel'].includes(previousPage)) continue;
+    showPage(previousPage, false);
+    return;
+  }
+  showPage(currentUser ? 'catalogo' : 'login', false);
 }
 
 function closeModals() {
@@ -107,7 +122,7 @@ function renderCart() {
   container.innerHTML = cart.map((item, index) => `
     <article class="cart-row">
       <img class="tiny-cover" src="assets/livro_ukraine_exemplo.png" alt="Capa ilustrativa">
-      <span><b>${escapeHtml(item.book.titulo)}</b><br><small>Exemplar ${escapeHtml(item.exemplar.codigo)}</small></span>
+      <span><b>${escapeHtml(item.book.titulo)}</b><br><small>Código único (ID): ${item.exemplar.id}</small></span>
       <button type="button" data-remove-cart="${index}" aria-label="Remover ${escapeHtml(item.book.titulo)}">Remover</button>
     </article>`).join('');
 }
@@ -269,18 +284,21 @@ function renderActiveLoans() {
     return;
   }
   container.innerHTML = activeLoans.map((loan) => {
-    const late = loan.dataLimiteDevolver < new Date().toISOString().slice(0, 10);
+    const daysRemaining = daysUntilDate(loan.dataLimiteDevolver);
+    const late = daysRemaining < 0;
+    const canRenew = loan.renovacoes === 0 && daysRemaining >= 0 && daysRemaining <= 2;
     return `<article class="loan-row"><img class="tiny-cover" src="assets/livro_ukraine_exemplo.png" alt="Capa ilustrativa">
       <div class="loan-copy"><b>${escapeHtml(loan.exemplar.livro.titulo)}</b>
-        <small>Autor: ${escapeHtml(loan.exemplar.livro.autor)}<br>Exemplar: ${escapeHtml(loan.exemplar.codigo)}</small>
+        <small>Autor: ${escapeHtml(loan.exemplar.livro.autor)}<br>Código único (ID): ${loan.exemplar.id}</small>
         <em>Devolver até ${formatDate(loan.dataLimiteDevolver)}</em></div>
-      ${loan.renovacoes === 0 && !late
+      ${canRenew
         ? `<button type="button" class="extend-button" data-renew="${loan.exemplar.id}">Renovar</button>`
-        : `<strong class="overdue-label">${late ? 'ATRASADO' : 'RENOVADO'}</strong>`}
+        : late ? '<strong class="overdue-label">ATRASADO</strong>'
+          : loan.renovacoes > 0 ? '<strong class="overdue-label">RENOVADO</strong>' : ''}
     </article>`;
   }).join('');
   const warning = one('#perfil .warning');
-  const overdue = activeLoans.filter((loan) => loan.dataLimiteDevolver < new Date().toISOString().slice(0, 10));
+  const overdue = activeLoans.filter((loan) => daysUntilDate(loan.dataLimiteDevolver) < 0);
   if (warning) {
     warning.hidden = !overdue.length;
     warning.textContent = overdue.length
@@ -292,6 +310,14 @@ function formatDate(value) {
   if (!value) return '';
   const [year, month, day] = value.split('-');
   return `${day}/${month}/${year}`;
+}
+
+function daysUntilDate(value) {
+  const [year, month, day] = value.split('-').map(Number);
+  const dueDate = Date.UTC(year, month - 1, day);
+  const today = new Date();
+  const todayDate = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+  return Math.round((dueDate - todayDate) / 86400000);
 }
 
 async function refreshProfile() {
@@ -314,7 +340,7 @@ function renderReservations() {
   const reservations = activeReservations.filter((reservation) => reservation.ativa);
   container.innerHTML = reservations.length ? reservations.map((reservation) => `
     <article class="history-row"><b>${escapeHtml(reservation.exemplar.livro.titulo)}</b>
-      <span>Exemplar ${escapeHtml(reservation.exemplar.codigo)} · reserva ativa
+      <span>Código único (ID): ${reservation.exemplar.id} · reserva ativa
         <button type="button" data-rent="${reservation.exemplar.livro.id}">Retirar</button>
         <button type="button" data-cancel-reservation="${reservation.id}">Cancelar</button></span></article>`).join('')
     : '<p class="empty-cart">Você não possui reservas ativas.</p>';
@@ -355,10 +381,10 @@ function renderAdminLoans(loans, selector, lateOnly = false) {
   const sectionCount = container.closest('.admin-card')?.querySelector('.admin-section-heading span');
   if (sectionCount) sectionCount.textContent = `${loans.length} registros`;
   container.innerHTML = loans.length ? loans.map((loan) => {
-    const late = loan.dataLimiteDevolver < new Date().toISOString().slice(0, 10);
+    const late = daysUntilDate(loan.dataLimiteDevolver) < 0;
     const lateDays = late ? Math.ceil((Date.now() - new Date(`${loan.dataLimiteDevolver}T00:00:00`)) / 86400000) : 0;
     return `<article class="admin-row" data-loan-row><div><b>${escapeHtml(loan.usuario.nome)}</b>
-      <small>${escapeHtml(loan.exemplar.livro.titulo)} · ${escapeHtml(loan.exemplar.codigo)}</small>
+      <small>${escapeHtml(loan.exemplar.livro.titulo)} · Código único (ID): ${loan.exemplar.id}</small>
       <em>${late ? `Atrasado ${lateDays} dia(s)` : `Devolver até ${formatDate(loan.dataLimiteDevolver)}`}</em></div>
       ${lateOnly ? `<span>Multa estimada: R$ ${(lateDays * 2).toFixed(2)}</span>`
         : `<button type="button" data-return="${loan.exemplar.id}">Devolver</button>`}</article>`;
@@ -551,9 +577,10 @@ function logout() {
   pendingReservation = null;
   activeLoans = [];
   activeReservations = [];
+  pageHistory.length = 0;
   renderCart();
   all('.profile span').forEach((label) => { label.innerHTML = 'Fazer<br>Login ou Cadastro'; });
-  showPage('login');
+  showPage('login', false);
   notify('Você saiu da sua conta.');
 }
 
@@ -565,6 +592,8 @@ document.addEventListener('click', async (event) => {
   }
   if (button.dataset.logout !== undefined) {
     logout();
+  } else if (button.dataset.back !== undefined) {
+    goBack();
   } else if (button.dataset.page) {
     showPage(button.dataset.page);
   } else if (button.dataset.close !== undefined) {
@@ -690,7 +719,8 @@ document.addEventListener('submit', async (event) => {
     const data = new FormData(form);
     try {
       updateSession(await api.login({ email: data.get('email'), senha: data.get('senha') || data.get('password') }));
-      showPage(currentUser.perfil === 'BIBLIOTECARIO' ? 'painel' : 'catalogo');
+      pageHistory.length = 0;
+      showPage(currentUser.perfil === 'BIBLIOTECARIO' ? 'painel' : 'catalogo', false);
       await Promise.all([loadCatalog(), currentUser.perfil === 'ALUNO' ? refreshProfile() : Promise.resolve()]);
       notify(`Bem-vindo(a), ${currentUser.nome}!`);
     } catch (error) {
@@ -723,7 +753,8 @@ document.addEventListener('submit', async (event) => {
       updateSession(user);
       form.reset();
       updateLibrarianKeyField();
-      showPage(user.perfil === 'BIBLIOTECARIO' ? 'painel' : 'catalogo');
+      pageHistory.length = 0;
+      showPage(user.perfil === 'BIBLIOTECARIO' ? 'painel' : 'catalogo', false);
       await Promise.all([loadCatalog(), user.perfil === 'ALUNO' ? refreshProfile() : Promise.resolve()]);
       notify(user.perfil === 'BIBLIOTECARIO'
         ? 'Cadastro de bibliotecário realizado.'
@@ -746,9 +777,11 @@ document.addEventListener('submit', async (event) => {
     event.preventDefault();
     const data = new FormData(form);
     try {
-      await api.createExemplar(Number(data.get('livroId')), { codigo: data.get('codigo') });
+      const exemplares = await api.createExemplars(Number(data.get('livroId')),
+        { quantidade: Number(data.get('quantidade')) });
       form.reset();
-      notify('Exemplar cadastrado e disponível para empréstimo.');
+      const quantidade = exemplares.length;
+      notify(`${quantidade} ${quantidade === 1 ? 'exemplar foi cadastrado' : 'exemplares foram cadastrados'} na biblioteca.`);
       await loadCatalog();
     } catch (error) {
       notify(error.message);
@@ -769,7 +802,7 @@ document.addEventListener('keydown', (event) => {
 
 renderFooterAndInitialUi();
 if (currentUser) {
-  showPage(currentUser.perfil === 'BIBLIOTECARIO' ? 'painel' : 'catalogo');
+  showPage(currentUser.perfil === 'BIBLIOTECARIO' ? 'painel' : 'catalogo', false);
   if (currentUser.perfil === 'ALUNO') void refreshProfile();
 }
 void api.health().then(() => loadCatalog()).catch((error) => notify(error.message));
