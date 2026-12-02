@@ -10,9 +10,7 @@ import bibliotecaLeMais.service.LivroService;
 import bibliotecaLeMais.service.ReservaService;
 import bibliotecaLeMais.view.LoginView;
 
-import java.awt.Desktop;
 import java.io.IOException;
-import java.net.URI;
 
 public class Program {
     public static void main(String[] args) throws IOException {
@@ -27,18 +25,11 @@ public class Program {
         HttpApiServer apiServer = new HttpApiServer(authService, livroService,
                 emprestimoService, reservaService, porta);
         apiServer.iniciar();
-        String urlDemo = "http://127.0.0.1:" + apiServer.getPort() + "/";
-        System.out.println("Demonstração disponível em " + urlDemo);
+        System.out.println("API disponível em http://127.0.0.1:" + porta + "/api");
 
         if (args.length > 0 && "--api-only".equals(args[0])) {
             return;
         }
-        if (args.length > 0 && "--desktop".equals(args[0])) {
-            new LoginView(authService, emprestimoController).exibirLogin();
-        } else if (Desktop.isDesktopSupported() && Desktop.getDesktop().isSupported(Desktop.Action.BROWSE)) {
-            Desktop.getDesktop().browse(URI.create(urlDemo));
-        } else {
-            System.out.println("Abra o endereço acima no navegador.");
-        }
+        new LoginView(authService, emprestimoController).exibirLogin();
     }
 }

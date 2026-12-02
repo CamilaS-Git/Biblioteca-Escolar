@@ -2,7 +2,7 @@ Link FIGMA: https://www.figma.com/design/jqUrYkdFt5TVIenFe3lpYx/Biblioteca---Est
 
 ## API para o frontend
 
-Ao executar `bibliotecaLeMais.Program`, a demonstração web abre no navegador e a API HTTP local fica disponível em `http://127.0.0.1:8080/api`. A porta pode ser alterada com a propriedade de sistema `biblioteca.api.port`. As rotas aceitam JSON ou `application/x-www-form-urlencoded` e permitem requisições CORS do frontend.
+Ao executar `bibliotecaLeMais.Program`, a API HTTP local fica disponível em `http://127.0.0.1:8080/api`. A porta pode ser alterada com a propriedade de sistema `biblioteca.api.port`. As rotas aceitam JSON ou `application/x-www-form-urlencoded` e permitem requisições CORS do frontend.
 
 | Método | Rota | Campos |
 | --- | --- | --- |
@@ -23,11 +23,7 @@ Ao executar `bibliotecaLeMais.Program`, a demonstração web abre no navegador e
 
 Os limites são compartilhados: cada aluno pode manter no máximo três empréstimos e reservas ativos no total. Cada empréstimo pode ser renovado uma vez.
 
-## Demonstração do frontend
-
-O exemplo HTML/CSS/JavaScript está em `src/bibliotecaLeMais/view/test/`. Ele consome a API para cadastrar e autenticar alunos, cadastrar livros e exemplares, consultar o catálogo, emprestar, renovar, devolver, reservar, consultar/cancelar reservas e consultar atrasos.
-
-No IntelliJ, basta executar a classe `bibliotecaLeMais.Program`; a página de teste será aberta no navegador. Se preferir iniciar manualmente no Windows, abra o PowerShell na pasta do projeto:
+Para iniciar a API manualmente no Windows, abra o PowerShell na pasta do projeto:
 
 ```powershell
 New-Item -ItemType Directory -Force .build
@@ -35,6 +31,6 @@ javac -cp "lib\h2-2.5.252.jar" -sourcepath src -d .build src\bibliotecaLeMais\Pr
 java -cp ".build;lib\h2-2.5.252.jar" bibliotecaLeMais.Program
 ```
 
-Mantenha o processo aberto enquanto usa a demonstração em `http://127.0.0.1:8080/`. A página, CSS, JavaScript e API são servidos pelo próprio `Program`, sem precisar iniciar outro servidor. Use `--api-only` para iniciar a API sem abrir o navegador, ou `--desktop` para usar o login pelo console.
+Mantenha o processo aberto enquanto o frontend consome a API. Use `--api-only` para iniciar somente o servidor HTTP; sem esse argumento, o sistema também abre o login pelo console.
 
-O banco local usado é `banco_dados`; o campo na página permite alterar a URL base da API. Para encerrar, pare o processo pelo IDE ou use `Ctrl+C` no terminal.
+O banco local usado é `banco_dados`. Para encerrar, pare o processo pelo IDE ou use `Ctrl+C` no terminal.

@@ -2,7 +2,6 @@ package bibliotecaLeMais.api;
 
 import bibliotecaLeMais.api.http.ApiRequest;
 import bibliotecaLeMais.api.http.ApiResponse;
-import bibliotecaLeMais.api.http.DemoPageHandler;
 import bibliotecaLeMais.api.json.ApiJson;
 import bibliotecaLeMais.api.route.ApiRouter;
 import bibliotecaLeMais.service.AuthService;
@@ -27,7 +26,6 @@ public class HttpApiServer implements AutoCloseable {
         router = new ApiRouter(authService, livroService, emprestimoService, reservaService);
         server = HttpServer.create(new InetSocketAddress(InetAddress.getLoopbackAddress(), port), 0);
         server.createContext("/api", this::tratarRequisicao);
-        server.createContext("/", new DemoPageHandler());
     }
 
     public void iniciar() {
