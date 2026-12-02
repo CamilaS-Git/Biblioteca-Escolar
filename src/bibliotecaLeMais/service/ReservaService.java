@@ -37,9 +37,8 @@ public class ReservaService {
                 || reservaDAO.existeAtivaPorExemplar(exemplarId)) {
             throw new IllegalStateException("Este exemplar já possui uma reserva ativa.");
         }
-        if (exemplar.getStatus() != StatusExemplar.DISPONIVEL
-                && exemplar.getStatus() != StatusExemplar.EMPRESTADO) {
-            throw new IllegalStateException("Este exemplar não pode ser reservado.");
+        if (exemplar.getStatus() != StatusExemplar.DISPONIVEL) {
+            throw new IllegalStateException("Não é possível reservar um exemplar que não está disponível.");
         }
         if (totalNaConta(aluno.getId()) >= LIMITE_LIVROS) {
             throw new IllegalStateException("O aluno já atingiu o limite de três livros entre reservas e empréstimos.");

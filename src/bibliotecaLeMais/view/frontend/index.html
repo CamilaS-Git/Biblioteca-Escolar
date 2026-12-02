@@ -38,9 +38,11 @@
       <h1 id="register-title">Crie sua conta</h1>
       <form class="form-card" data-go="catalogo">
         <label>Nome e sobrenome<input name="nome" autocomplete="name" placeholder="Digite seu nome e sobrenome" required></label>
+        <label>Tipo de conta<select name="perfil" data-profile-type><option value="ALUNO">Aluno</option><option value="BIBLIOTECARIO">Bibliotecário</option></select></label>
+        <label data-librarian-key-field hidden>Chave de cadastro de bibliotecário<input name="chaveBibliotecario" type="password" autocomplete="off" disabled></label>
         <label>CPF<input name="cpf" inputmode="numeric" placeholder="Digite o seu CPF" required></label>
         <label>E-mail<input name="email" type="email" autocomplete="email" placeholder="Digite seu e-mail" required></label>
-        <label>Celular<input name="celular" inputmode="tel" autocomplete="tel" placeholder="DDD + Celular" required></label>
+        <label>Celular<input name="celular" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="DDD + Celular" required></label>
         <div class="two-fields">
           <label>Senha<span class="password-control"><input name="senha" type="password" autocomplete="new-password" placeholder="Digite sua senha" required><button class="password-toggle" type="button" aria-label="Mostrar senha" aria-pressed="false">◉</button></span></label>
           <label>Confirmar a senha<span class="password-control"><input name="confirmarSenha" type="password" autocomplete="new-password" placeholder="Confirmar sua senha" required><button class="password-toggle" type="button" aria-label="Mostrar senha" aria-pressed="false">◉</button></span></label>
@@ -180,22 +182,21 @@
 
   <!-- PERFIL DO ALUNO -->
   <section class="page" id="perfil" aria-label="Perfil do aluno">
-    <header class="title-header">PERFIL DO ALUNO<button class="menu-icon" type="button" data-modal="history" aria-label="Abrir histórico"><img src="assets/menu.png" alt=""></button></header>
+    <header class="title-header profile-header">PERFIL DO ALUNO<button class="session-logout" type="button" data-logout>Sair</button><button class="menu-icon" type="button" data-modal="history" aria-label="Abrir histórico"><img src="assets/menu.png" alt=""></button></header>
     <div class="profile-content">
       <section class="panel profile-data">
         <h2>Meus dados</h2>
-        <label>Nome:<input value="User" autocomplete="name"></label>
-        <label>E-mail:<input value="User@gmail.com" type="email" autocomplete="email"></label>
-        <label>Celular:<span class="phone-inputs"><input class="ddd" value="11" inputmode="numeric" aria-label="DDD"><input value="99999-9999" inputmode="tel" aria-label="Celular"></span></label>
+        <label>Nome:<input name="nome" value="" autocomplete="name" maxlength="150" required></label>
+        <label>E-mail:<input name="email" value="" type="email" autocomplete="email" readonly></label>
+        <label>Celular:<span class="phone-inputs"><input class="ddd" data-phone-area value="" inputmode="numeric" maxlength="2" aria-label="DDD"><input data-phone-number value="" inputmode="tel" maxlength="28" aria-label="Celular"></span></label>
         <button class="orange save" type="button">Salvar Alterações</button>
       </section>
       <section class="panel loans">
         <h2>Gerenciar emprestimos</h2>
-        <article class="loan-row"><img class="tiny-cover" src="assets/livro_ukraine_exemplo.png" alt="Ukraine"><div class="loan-copy"><b>Ukraine</b><small>Autor: Geistige Begegnung<br>Gênero: Turismo</small><em>Retirado 22/12/2026 | Ser devolvido 29/12/2026</em></div><button type="button" class="extend-button">Extender prazo</button></article>
-        <article class="loan-row"><img class="tiny-cover" src="assets/livro_ukraine_exemplo.png" alt="Ukraine"><div class="loan-copy"><b>Ukraine</b><small>Autor: Geistige Begegnung<br>Gênero: Turismo</small><em>Retirado 15/12/2026 | Ser devolvido 22/12/2026</em></div><strong class="overdue-label">ATRASADO</strong></article>
+        <div data-loans></div>
         <button class="rent-book" type="button" data-page="catalogo"><span class="rent-book-icon">＋</span><b>Alugar livro</b></button>
       </section>
-      <p class="warning">Livro “Ukraine” esta com atraso de 1 dia.</p>
+      <p class="warning" hidden></p>
       <section class="panel favorites-panel">
         <h2>Livros Favoritados</h2>
         <div class="favorite-grid">
@@ -214,37 +215,38 @@
 
   <!-- PAINEL DO BIBLIOTECÁRIO -->
   <section class="page librarian-page" id="painel" aria-label="Painel do bibliotecário">
-    <header class="title-header">PAINEL BIBLIOTECÁRIO</header>
+    <header class="title-header"><button class="session-logout" type="button" data-logout>Sair</button>PAINEL BIBLIOTECÁRIO</header>
     <p class="panel-intro">Gerencie as devoluções e os atrasos dos alunos da biblioteca</p>
     <div class="dashboard">
-      <article><small>Devoluções pendentes</small><b>08</b></article>
-      <article><small>Em atraso</small><b>03</b></article>
-      <article><small>Multas pendentes</small><b>03</b></article>
+      <article><small>Empréstimos ativos</small><b>0</b></article>
+      <article><small>Em atraso</small><b>0</b></article>
+      <article><small>Multas estimadas</small><b>0</b></article>
     </div>
     <div class="admin-content">
       <section class="admin-card">
         <h2>Registrar devolução</h2><p>Localize o empréstimo e confirme o recebimento do livro</p>
         <label class="sr-only" for="return-search">Buscar empréstimo</label><input id="return-search" class="admin-search" type="search" placeholder="Buscar por aluno, livro ou matrícula...">
-        <div class="admin-section-heading"><h3>Empréstimos</h3><span>04 registros</span></div>
+        <div class="admin-section-heading"><h3>Empréstimos</h3><span>0 registros</span></div>
         <div class="admin-table-head four-cols"><span>ALUNO | LIVRO | VENCIMENTO | SITUAÇÃO</span></div>
-        <article class="admin-row"><div><b>Maria Clara</b><small>O Pequeno Príncipe - 26/11/2026</small><em>Atrasado - 5 dias</em></div><button type="button">Devolver</button></article>
-        <article class="admin-row"><div><b>João Pedro</b><small>Dom Casmurro - 01/12/2026</small><em>Vence hoje</em></div><button type="button">Devolver</button></article>
-        <article class="admin-row"><div><b>Bianca Souza</b><small>Clean Code - 03/12/2026</small><em>No prazo</em></div><button type="button">Devolver</button></article>
-        <article class="admin-row"><div><b>Ana Maria</b><small>Jujutsu Kaizen Vol.0</small><em>Atrasado - 2 dias</em></div><button type="button">Devolver</button></article>
+        <div data-admin-loans></div>
       </section>
       <section class="admin-card">
-        <h2>Confirmar livros emprestados</h2><p>Confirme o empréstimo do livro</p>
-        <div class="admin-table-head"><span>ALUNO | LIVRO | DATA</span></div>
-        <article class="admin-row"><div><b>Maria Letícia</b><small>Ukraine</small><em>Retirado 22/12/2026 | Ser devolvido 29/12/2026</em></div><button type="button">Confirmar</button></article>
-        <article class="admin-row"><div><b>Camila Santos</b><small>Soul Eater Vol. 02</small><em>Retirado 02/11/2026 | Ser devolvido 09/12/2026</em></div><button type="button">Confirmar</button></article>
-        <article class="admin-row"><div><b>Gabriel Ramon</b><small>Viber Coder</small><em>Retirado 13/10/2026 | Ser devolvido 20/12/2026</em></div><button type="button">Confirmar</button></article>
+        <h2>Empréstimos em atraso</h2><p>Multa calculada pelo serviço no momento da devolução</p>
+        <div class="admin-table-head"><span>ALUNO | LIVRO | DIAS DE ATRASO | MULTA ESTIMADA</span></div>
+        <div data-admin-overdue></div>
       </section>
       <section class="admin-card">
-        <h2>Aplicar multas por atraso</h2><p>Informe o valor da multa e confirme sua aplicação</p>
-        <div class="admin-table-head five-cols"><span>ALUNO | LIVRO | ATRASO | VALOR | AÇÃO</span></div>
-        <article class="admin-row fine-row"><div><b>Maria Clara</b><small>O Pequeno Príncipe</small><em>5 dias</em><span>Valor: R$ ...</span></div><button type="button">Aplicar</button></article>
-        <article class="admin-row fine-row"><div><b>Rafael Costa</b><small>1984</small><em>3 dias</em><span>Valor: R$ ...</span></div><button type="button">Aplicar</button></article>
-        <article class="admin-row fine-row"><div><b>Ana Maria</b><small>Jujutsu Kaizen Vol.0</small><em>2 dias</em><span>Valor: R$ ...</span></div><button type="button">Aplicar</button></article>
+        <h2>Cadastrar livros e exemplares</h2><p>Os exemplares cadastrados ficam disponíveis no catálogo</p>
+        <form data-create-book-form>
+          <label>Título<input class="admin-search" name="titulo" maxlength="300" required></label>
+          <label>Autor<input class="admin-search" name="autor" maxlength="200" required></label>
+          <button class="orange" type="submit">Cadastrar livro</button>
+        </form>
+        <form data-create-exemplar-form>
+          <label>Livro<select class="admin-search" name="livroId" data-exemplar-book required><option value="">Selecione um livro</option></select></label>
+          <label>Código do exemplar<input class="admin-search" name="codigo" maxlength="100" required></label>
+          <button class="orange" type="submit">Cadastrar exemplar</button>
+        </form>
       </section>
     </div>
   </section>
@@ -255,7 +257,7 @@
   <div class="modal-card"><button class="close" type="button" data-close aria-label="Fechar">×</button><h2 id="cart-title">Livros para alugar</h2><p>Você pode alugar até 3 livros por vez.</p><div class="cart-items"></div><button class="orange full" type="button" data-modal="confirm">Continuar aluguel</button></div>
 </div>
 <div class="modal" id="history" role="dialog" aria-modal="true" aria-labelledby="history-title">
-  <div class="modal-card"><button class="close" type="button" data-close aria-label="Fechar">×</button><h2 id="history-title">Histórico de livros alugados</h2><article class="history-row"><b>O Pequeno Príncipe</b><span>Devolvido em 16/09/2026</span></article><article class="history-row"><b>Capitães da Areia</b><span>Devolvido em 24/07/2026</span></article><article class="history-row"><b>Vidas Secas</b><span>Devolvido em 05/06/2026</span></article></div>
+  <div class="modal-card"><button class="close" type="button" data-close aria-label="Fechar">×</button><h2 id="history-title">Minhas reservas</h2><div class="reservation-list"></div></div>
 </div>
 <div class="modal" id="confirm" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
   <div class="modal-card centered"><button class="close" type="button" data-close aria-label="Fechar">×</button><h2 id="confirm-title">Confirmar aluguel?</h2><p>Você confirma que deseja reservar este livro?</p><div class="modal-actions"><button class="muted" type="button" data-close>Cancelar</button><button class="orange" type="button" id="confirm-rental">Confirmar</button></div></div>
@@ -264,6 +266,6 @@
   <div class="modal-card centered"><button class="close" type="button" data-close aria-label="Fechar">×</button><div class="success">✓</div><h2 id="success-title">Aluguel confirmado!</h2><p>Seu livro está reservado. Vá até a biblioteca para retirá-lo e informe seu CPF ao bibliotecário.</p></div>
 </div>
 <div class="toast" role="status" aria-live="polite"></div>
-<script src="js/app.js"></script>
+<script type="module" src="js/app.js"></script>
 </body>
 </html>

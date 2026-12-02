@@ -112,6 +112,14 @@ public class EmprestimoService {
         return emprestimoDAO.listarAtrasos();
     }
 
+    public List<Emprestimo> listarAtivosPorUsuario(int usuarioId) {
+        return emprestimoDAO.listarAtivosPorUsuario(usuarioId);
+    }
+
+    public List<Emprestimo> listarAtivos() {
+        return emprestimoDAO.listarAtivos();
+    }
+
     private int totalNaConta(int alunoId) {
         return emprestimoDAO.contarAtivosPorUsuario(alunoId) + reservaDAO.contarAtivasPorUsuario(alunoId);
     }

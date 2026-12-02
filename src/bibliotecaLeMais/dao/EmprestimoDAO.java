@@ -23,7 +23,7 @@ public class EmprestimoDAO {
             + "x.id AS exemplar_id, x.codigo AS exemplar_codigo, x.status AS exemplar_status, "
             + "l.id AS livro_id, l.titulo AS livro_titulo, l.autor AS livro_autor, "
             + "u.id AS usuario_id, u.nome AS usuario_nome, u.email AS usuario_email, "
-            + "u.senha AS usuario_senha, u.perfil AS usuario_perfil "
+            + "u.senha AS usuario_senha, u.perfil AS usuario_perfil, u.telefone AS usuario_telefone "
             + "FROM emprestimos e JOIN exemplares x ON x.id = e.exemplar_id "
             + "JOIN livros l ON l.id = x.livro_id JOIN usuarios u ON u.id = e.usuario_id ";
 
@@ -86,6 +86,34 @@ public class EmprestimoDAO {
             }
         } catch (SQLException e) {
             throw DaoSupport.erro("buscar o empréstimo ativo", e);
+        }
+    }
+
+    public List<Emprestimo> listarAtivosPorUsuario(int usuarioId) {
+        return listarAtivos(usuarioId);
+    }
+
+    public List<Emprestimo> listarAtivos() {
+        return listarAtivos(null);
+    }
+
+    private List<Emprestimo> listarAtivos(Integer usuarioId) {
+        List<Emprestimo> emprestimos = new ArrayList<>();
+        String sql = CONSULTA_EMPRESTIMOS + (usuarioId == null ? "WHERE" : "WHERE e.usuario_id = ? AND")
+                + " e.data_devolucao IS NULL ORDER BY e.data_limite_devolver, e.id";
+        try (Connection conexao = ConexaoH2.conectar();
+             PreparedStatement statement = conexao.prepareStatement(sql)) {
+            if (usuarioId != null) {
+                statement.setInt(1, usuarioId);
+            }
+            try (ResultSet resultado = statement.executeQuery()) {
+                while (resultado.next()) {
+                    emprestimos.add(mapear(resultado));
+                }
+            }
+            return emprestimos;
+        } catch (SQLException e) {
+            throw DaoSupport.erro("listar os empréstimos ativos", e);
         }
     }
 
@@ -171,7 +199,7 @@ public class EmprestimoDAO {
         exemplar.setStatus(StatusExemplar.valueOf(resultado.getString("exemplar_status")));
         Usuario usuario = new Usuario(resultado.getInt("usuario_id"), resultado.getString("usuario_nome"),
                 resultado.getString("usuario_email"), resultado.getString("usuario_senha"),
-                Perfil.valueOf(resultado.getString("usuario_perfil")));
+                Perfil.valueOf(resultado.getString("usuario_perfil")), resultado.getString("usuario_telefone"));
         Emprestimo emprestimo = new Emprestimo(exemplar, usuario,
                 resultado.getDate("data_limite_devolver").toLocalDate());
         emprestimo.setId(resultado.getInt("emprestimo_id"));

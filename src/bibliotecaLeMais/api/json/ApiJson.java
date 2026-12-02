@@ -45,7 +45,8 @@ public final class ApiJson {
     public static String usuario(Usuario usuario) {
         return "{\"id\":" + usuario.getId() + ",\"nome\":" + texto(usuario.getNome())
                 + ",\"email\":" + texto(usuario.getEmail()) + ",\"perfil\":"
-                + texto(usuario.getPerfil().name()) + "}";
+                + texto(usuario.getPerfil().name()) + ",\"telefone\":"
+                + texto(usuario.getTelefone() == null ? "" : usuario.getTelefone()) + "}";
     }
 
     public static String emprestimo(Emprestimo emprestimo) {
