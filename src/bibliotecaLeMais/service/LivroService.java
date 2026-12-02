@@ -56,6 +56,10 @@ public class LivroService {
         return new ArrayList<>(livroDAO.listar());
     }
 
+    public List<Livro> buscarLivros(String termo) {
+        return vazio(termo) ? livroDAO.listar() : livroDAO.buscar(termo.trim());
+    }
+
     public List<Exemplar> listarExemplares() {
         return exemplarDAO.listar();
     }

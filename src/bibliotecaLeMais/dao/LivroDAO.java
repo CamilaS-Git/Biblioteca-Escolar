@@ -9,6 +9,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class LivroDAO {
     public Livro salvar(Livro livro) {
@@ -50,6 +51,26 @@ public class LivroDAO {
             return livros;
         } catch (SQLException e) {
             throw DaoSupport.erro("listar os livros", e);
+        }
+    }
+
+    public List<Livro> buscar(String termo) {
+        String sql = "SELECT id, titulo, autor FROM livros "
+                + "WHERE LOWER(titulo) LIKE ? OR LOWER(autor) LIKE ? ORDER BY titulo, id";
+        List<Livro> livros = new ArrayList<>();
+        String padrao = "%" + termo.toLowerCase(Locale.ROOT) + "%";
+        try (Connection conexao = ConexaoH2.conectar();
+             PreparedStatement statement = conexao.prepareStatement(sql)) {
+            statement.setString(1, padrao);
+            statement.setString(2, padrao);
+            try (ResultSet resultado = statement.executeQuery()) {
+                while (resultado.next()) {
+                    livros.add(mapear(resultado));
+                }
+            }
+            return livros;
+        } catch (SQLException e) {
+            throw DaoSupport.erro("buscar livros", e);
         }
     }
 
